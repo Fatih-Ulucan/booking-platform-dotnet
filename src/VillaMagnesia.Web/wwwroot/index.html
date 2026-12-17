@@ -1,0 +1,1622 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Villa Magnesia | Boutique Stay — Altınoluk</title>
+    <style>
+        :root {
+            --bg: #f5f6f8;
+            --surface: #ffffff;
+            --ink: #162230;
+            --muted: #586778;
+            --accent: #185a82;
+            --accent-2: #c5933b;
+            --border: #e1e6ec;
+            --avail-bg: #e7f6ec;
+            --avail-bd: #2e8b57;
+            --avail-tx: #15572c;
+            --busy-bg: #fdecea;
+            --busy-bd: #c93b2b;
+            --busy-tx: #8b1e14;
+            --na-bg: #eef1f4;
+            --na-bd: #cbd3dc;
+            --na-tx: #6c7886;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background: linear-gradient(180deg, #f2f4f7 0%, #f8f7f4 55%, #f1f4f8 100%);
+            color: var(--ink);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        header {
+            position: sticky; top: 0; z-index: 50;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border);
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 12px 24px; gap: 16px; flex-wrap: wrap;
+        }
+        .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); font-weight: 800; letter-spacing: 0.4px; }
+        .brand img { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; border: 1.5px solid var(--accent-2); }
+        nav { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        nav a, nav button.nav-link {
+            background: none; border: none; cursor: pointer; font-size: 0.95rem;
+            color: var(--ink); text-decoration: none; padding: 7px 11px; border-radius: 8px; font-weight: 600;
+        }
+        nav a:hover, nav button.nav-link:hover { background: #e9eff5; color: var(--accent); }
+        .lang-btn {
+            border: 1px solid var(--accent); color: #fff; background: var(--accent);
+            padding: 6px 12px; border-radius: 8px; font-weight: 700; cursor: pointer;
+        }
+
+        .container { max-width: 1140px; margin: 0 auto; padding: 28px 20px; }
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 22px;
+            box-shadow: 0 6px 20px rgba(22, 34, 48, 0.04);
+        }
+
+        .intro-grid {
+            display: grid;
+            grid-template-columns: minmax(220px, 300px) 1fr;
+            gap: 22px;
+            align-items: center;
+        }
+        .cover-thumb {
+            width: 100%;
+            height: 195px;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            display: block;
+            background: #eef2f6;
+        }
+        @media (max-width: 720px) {
+            .intro-grid { grid-template-columns: 1fr; }
+            .cover-thumb { height: 210px; }
+        }
+
+        .location-box {
+            background: #f6f8fb;
+            border: 1px solid #dce5ef;
+            border-left: 4px solid var(--accent);
+            border-radius: 12px;
+            padding: 16px 18px;
+            margin-top: 18px;
+        }
+        .permit-highlight {
+            background: linear-gradient(135deg, #163a59 0%, #1f5c87 100%);
+            color: #ffffff;
+            border-radius: 12px;
+            padding: 18px 20px;
+            margin-top: 18px;
+            border-left: 5px solid var(--accent-2);
+        }
+        .permit-highlight .permit-badge {
+            font-size: 1.08rem;
+            font-weight: 800;
+            color: #ffdf9e;
+            margin-bottom: 6px;
+        }
+        .permit-highlight p {
+            color: #eef4fa;
+            font-size: 0.95rem;
+        }
+
+        .prices-hero {
+            background: linear-gradient(135deg, #163a59 0%, #1f5c87 100%);
+            color: #fff;
+            border-radius: 14px;
+            padding: 24px;
+            margin-bottom: 20px;
+            border-bottom: 3px solid var(--accent-2);
+        }
+        .prices-hero h2 { color: #fff; font-size: 1.55rem; }
+        .prices-hero p { color: #e4eef7; margin-top: 6px; }
+        .price-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+            margin-top: 14px;
+        }
+        .price-card {
+            background: linear-gradient(180deg, #ffffff 0%, #f7f9fc 100%);
+            border: 1px solid #d7e1ec;
+            border-radius: 14px;
+            padding: 18px;
+            position: relative;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .price-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 24px rgba(24, 90, 130, 0.1);
+        }
+        .price-card.peak {
+            border: 1.5px solid var(--accent-2);
+            background: linear-gradient(180deg, #fffdf8 0%, #fbf5e8 100%);
+        }
+        .season-tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: #e6eff7;
+            color: var(--accent);
+            margin-bottom: 8px;
+        }
+        .price-card.peak .season-tag {
+            background: #f5e3bf;
+            color: #7c5412;
+        }
+        .month-name { font-size: 1.15rem; font-weight: 800; color: var(--ink); }
+        .month-price { font-size: 1.5rem; font-weight: 800; color: var(--accent); margin-top: 4px; }
+        .price-card.peak .month-price { color: #8c5d11; }
+        .month-sub { font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
+        .terms-strip {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 14px;
+            margin-top: 20px;
+        }
+        .term-box {
+            background: #f5f7fa;
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--accent);
+            border-radius: 12px;
+            padding: 16px;
+        }
+        .term-box.gold { border-left-color: var(--accent-2); }
+
+        .booking-card {
+            background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+            border: 1.5px solid #d5e0ec;
+            box-shadow: 0 12px 30px rgba(22, 58, 89, 0.08);
+            overflow: hidden;
+        }
+        .booking-banner {
+            background: linear-gradient(135deg, #163a59 0%, #1f5c87 100%);
+            color: #fff;
+            border-radius: 14px;
+            padding: 22px 24px;
+            margin-bottom: 22px;
+            border-bottom: 3px solid var(--accent-2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .booking-banner h2 { color: #fff; font-size: 1.48rem; }
+        .booking-banner p { color: #e2edf7; font-size: 0.94rem; margin-top: 4px; }
+        .booking-pill {
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            color: #ffdf9e;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 700;
+        }
+        .form-section-title {
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            color: var(--accent);
+            font-weight: 800;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .form-section-title::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: #e1e8f0;
+        }
+        .field-label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--ink);
+        }
+        .booking-card input[type="date"],
+        .booking-card input[type="number"],
+        .booking-card input[type="text"],
+        .booking-card input[type="email"],
+        .booking-card input[type="tel"],
+        .booking-card textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1.5px solid #cfd9e5;
+            border-radius: 11px;
+            margin-top: 6px;
+            margin-bottom: 16px;
+            font-family: inherit;
+            font-size: 0.96rem;
+            background: #ffffff;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .booking-card input:focus,
+        .booking-card textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px rgba(24, 90, 130, 0.12);
+        }
+
+        .calendar-box {
+            background: #f8fafc;
+            border: 1.5px solid #d5e0ec;
+            border-radius: 14px;
+            padding: 18px;
+            margin-bottom: 18px;
+        }
+        .cal-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+        .cal-nav {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .cal-nav button {
+            background: #ffffff;
+            border: 1.5px solid #cbd6e2;
+            color: var(--ink);
+            border-radius: 9px;
+            padding: 6px 12px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+        .cal-nav button:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+        .cal-month-title {
+            font-size: 1.08rem;
+            font-weight: 800;
+            color: var(--ink);
+            min-width: 150px;
+            text-align: center;
+        }
+        .cal-legend {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            font-size: 0.84rem;
+            font-weight: 700;
+        }
+        .legend-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .legend-dot {
+            width: 13px;
+            height: 13px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+        .legend-dot.avail { background: var(--avail-bg); border: 1.5px solid var(--avail-bd); }
+        .legend-dot.busy { background: var(--busy-bg); border: 1.5px solid var(--busy-bd); }
+        .legend-dot.na { background: var(--na-bg); border: 1.5px solid var(--na-bd); }
+
+        .cal-weekdays {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 6px;
+            margin-bottom: 6px;
+            text-align: center;
+            font-size: 0.78rem;
+            font-weight: 800;
+            color: var(--muted);
+        }
+        .cal-days {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 6px;
+        }
+        .cal-day {
+            min-height: 58px;
+            border-radius: 10px;
+            padding: 6px 5px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            font-size: 0.86rem;
+            font-weight: 700;
+            border: 1.5px solid transparent;
+            user-select: none;
+        }
+        .cal-day.empty {
+            background: transparent;
+            border-color: transparent;
+            min-height: 40px;
+        }
+        .cal-day.avail {
+            background: var(--avail-bg);
+            border-color: var(--avail-bd);
+            color: var(--avail-tx);
+            cursor: pointer;
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+        .cal-day.avail:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(46, 139, 87, 0.2);
+        }
+        .cal-day.busy {
+            background: var(--busy-bg);
+            border-color: var(--busy-bd);
+            color: var(--busy-tx);
+            cursor: not-allowed;
+        }
+        .cal-day.na {
+            background: var(--na-bg);
+            border-color: var(--na-bd);
+            color: var(--na-tx);
+            cursor: not-allowed;
+        }
+        .cal-day.in-range {
+            background: linear-gradient(135deg, #163a59 0%, #1f5c87 100%);
+            border-color: #163a59;
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(22, 58, 89, 0.28);
+        }
+        .cal-day.in-range .cal-status {
+            color: #ffdf9e;
+        }
+        .cal-status {
+            font-size: 0.68rem;
+            font-weight: 800;
+            letter-spacing: 0.2px;
+            text-align: center;
+            line-height: 1.15;
+        }
+        .cal-hint {
+            margin-top: 10px;
+            font-size: 0.85rem;
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        .quote-panel {
+            background: linear-gradient(135deg, #f3f7fb 0%, #fbf7ef 100%);
+            border: 1.5px solid #d7e2ee;
+            border-radius: 14px;
+            padding: 18px;
+            margin: 8px 0 18px;
+        }
+        .quote-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+            gap: 12px;
+        }
+        .quote-stat {
+            background: #ffffff;
+            border: 1px solid #dde6f0;
+            border-radius: 11px;
+            padding: 12px 14px;
+        }
+        .quote-stat.gold {
+            border: 1.5px solid var(--accent-2);
+            background: linear-gradient(180deg, #fffdf8 0%, #fbf4e6 100%);
+        }
+        .quote-stat-label {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+        .quote-stat-val {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--accent);
+            margin-top: 2px;
+        }
+        .quote-stat.gold .quote-stat-val {
+            color: #8c5d11;
+        }
+        .quote-stat-sub {
+            font-size: 0.8rem;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+        .rules-consent {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-weight: 500;
+            background: #f5f8fb;
+            border: 1px solid #dce5ef;
+            padding: 13px 15px;
+            border-radius: 11px;
+            cursor: pointer;
+        }
+        .btn-book-submit {
+            background: linear-gradient(135deg, #163a59 0%, #1f5c87 100%);
+            color: #fff;
+            border: none;
+            border-bottom: 3px solid var(--accent-2);
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 800;
+            cursor: pointer;
+            margin-top: 14px;
+            box-shadow: 0 8px 20px rgba(24, 90, 130, 0.22);
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
+        }
+        .btn-book-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 26px rgba(24, 90, 130, 0.3);
+        }
+
+        h1.page-headline { font-size: clamp(1.35rem, 2.6vw, 2rem); color: var(--ink); line-height: 1.28; }
+        h2 { font-size: 1.35rem; color: var(--accent); }
+        h3 { font-size: 1.06rem; color: var(--ink); margin-bottom: 8px; }
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; margin-top: 14px; }
+        .gallery-item {
+            display: block; border-radius: 12px; overflow: hidden;
+            border: 1px solid var(--border); background: #f2f5f8;
+        }
+        .gallery-item img { width: 100%; height: 155px; object-fit: cover; display: block; transition: transform 0.25s ease; }
+        .gallery-item:hover img { transform: scale(1.03); }
+        .btn-primary {
+            background: var(--accent);
+            color: #fff; border: none; padding: 12px 22px; border-radius: 10px;
+            font-weight: 700; cursor: pointer;
+        }
+        details {
+            border: 1px solid var(--border); border-radius: 12px;
+            padding: 14px 18px; margin-bottom: 12px; background: #fcfdfe;
+        }
+        summary { font-weight: 700; cursor: pointer; color: var(--ink); }
+        .hidden { display: none; }
+        ul { padding-left: 18px; }
+        li { margin-bottom: 8px; }
+        footer.contact-footer {
+            background: #1a2c3e;
+            color: #eef3f7;
+            padding: 32px 20px;
+            margin-top: 24px;
+            border-top: 3px solid var(--accent-2);
+        }
+        footer.contact-footer h3 { color: #ffffff; }
+        .footer-inner {
+            max-width: 1140px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            align-items: start;
+        }
+        .footer-inner a { color: #f2cf8d; text-decoration: none; font-weight: 600; }
+        .footer-inner a:hover { text-decoration: underline; }
+        .qr-box {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            background: #ffffff;
+            color: #162230;
+            padding: 10px;
+            border-radius: 12px;
+            margin-top: 8px;
+        }
+        .qr-box img {
+            width: 116px;
+            height: 116px;
+            object-fit: cover;
+            border-radius: 8px;
+            display: block;
+            cursor: zoom-in;
+        }
+        .lightbox {
+            position: fixed; inset: 0; z-index: 100;
+            background: rgba(12, 20, 30, 0.88);
+            display: none; align-items: center; justify-content: center; padding: 20px;
+        }
+        .lightbox.open { display: flex; }
+        .lightbox img { max-width: 92vw; max-height: 86vh; border-radius: 12px; border: 2px solid #fff; }
+    </style>
+</head>
+<body>
+<header id="top">
+    <a class="brand" href="#top" onclick="showMain()">
+        <img src="/assets/logo-magnesia.jpg" alt="Villa Magnesia Logo" />
+        <span>VILLA MAGNESIA <small data-i18n="brand_sub" style="display:block;font-weight:600;color:var(--muted);">Boutique Stay | Ege</small></span>
+    </a>
+
+    <nav>
+        <a href="#features" onclick="showMain()" data-i18n="nav_features">Özellikler</a>
+        <button type="button" class="nav-link" onclick="showPrices()" data-i18n="nav_prices">Fiyatlar</button>
+        <a href="#gallery" onclick="showMain()" data-i18n="nav_gallery">Galeri</a>
+        <a href="#rules" onclick="showMain()" data-i18n="nav_rules">Kurallar</a>
+        <a href="#booking" onclick="showMain()" data-i18n="nav_book">Rezervasyon</a>
+        <a href="#faq" onclick="showMain()" data-i18n="nav_faq">FAQ</a>
+        <a href="#contact" onclick="showMain()" data-i18n="nav_contact">İletişim</a>
+        <button type="button" class="nav-link" onclick="showPermit()" data-i18n="nav_permit">İzin Belgesi</button>
+        <button type="button" class="lang-btn" id="langToggle" onclick="toggleLang()">EN</button>
+    </nav>
+</header>
+
+<!-- ANA SAYFA -->
+<main id="view-main" class="container">
+    <section class="card">
+        <div class="intro-grid">
+            <img
+                    class="cover-thumb"
+                    src="/assets/cover-villa.jpg"
+                    alt="Villa Magnesia Kapak"
+                    onerror="this.style.display='none'"
+            />
+            <div>
+                <h1 class="page-headline" data-i18n="hero_title">Altınoluk’ta Tamamen Müstakil, İzole &amp; Özel Havuzlu Aile Villası</h1>
+                <p style="margin-top:10px;color:var(--muted);" data-i18n="hero_desc">
+                    Hem gözlerden uzak, izole bir tatil yapmak hem de evinizin konforunu eksiksiz yaşamak istiyorsanız, tamamen müstakil bahçeli ve havuzlu villamız sizleri bekliyor. Ailenizle huzurlu, güvenli ve keyifli bir mola vermek için tasarlanan villamız, modern donanımları ve geniş yaşam alanlarıyla unutulmaz bir konaklama deneyimi sunmaktadır.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="card" id="features">
+        <h2 data-i18n="features_title">Öne Çıkan Özellikler, İmkanlar, Kat Planı &amp; Ulaşım</h2>
+        <div class="grid-2" style="margin-top:14px;">
+            <div>
+                <h3 data-i18n="feat_col1_title">Öne Çıkan Özellikler &amp; Kat Düzeni</h3>
+                <ul id="featCol1List">
+                    <li><strong>Tamamen Müstakil &amp; İzole Alan:</strong> Dışarıdan görünmeyen, sadece size özel korunaklı geniş bahçe ve özel yüzme havuzu.</li>
+                    <li><strong>Geniş ve Konforlu Yaşam Alanı:</strong> Ferah oda mimarisi, tam donanımlı mutfak, modern banyolar ve klimalı ortak alanlar.</li>
+                    <li><strong>Bahçe Keyfi:</strong> Havuz başında şezlonglar, açık hava oturma grubu, mangal/barbekü alanı ve çocukların güvenle oynayabileceği yeşil alan.</li>
+                    <li><strong>Giriş Katı:</strong> Salon (klimalı), açık mutfak ve tuvalet.</li>
+                    <li><strong>İkinci Kat:</strong> İki adet çift kişilik yatak odası (klimalı), diğer odada 2 adet tek kişilik yatak mevcuttur ve banyo/WC bulunmaktadır.</li>
+                    <li><strong>Havuz Başı:</strong> Havuz başında duş mevcuttur.</li>
+                </ul>
+            </div>
+            <div>
+                <h3 data-i18n="feat_col2_title">Ulaşım, Çevre &amp; Kullanım Bilgileri</h3>
+                <ul id="featCol2List">
+                    <li>Villamız doğanın içinde huzurlu bir konumda yer almakla birlikte; zincir marketlere, restoranlara ve plaja/merkeze araçla oldukça kısa bir sürüş mesafesindedir.</li>
+                    <li>Hem izole kalıp hem de ihtiyaçlarınıza kolayca ulaşabileceğiniz mükemmel bir lokasyona sahiptir. Park sorunu bulunmamaktadır.</li>
+                    <li>Villamızın teras katı özel eşyaların bulunması sebebiyle kullanılmamaktadır.</li>
+                    <li>Güncel aylık gecelik tarifeler ve konaklama koşulları için üst menüdeki <strong>Fiyatlar</strong> sekmesini inceleyebilirsiniz.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="card" id="gallery">
+        <h2 data-i18n="gallery_title">Villa Magnesia Fotoğraf Galerisi</h2>
+        <div id="galleryGrid" class="gallery-grid"></div>
+    </section>
+
+    <section class="card" id="rules">
+        <h2 data-i18n="rules_title">Konaklama Kuralları ve Önemli Bilgiler</h2>
+        <p style="margin-top:8px;color:var(--muted);" data-i18n="rules_intro">
+            Misafirlerimize en temiz ve huzurlu ortamı sunabilmek adına villamızda belirli kurallar uygulanmaktadır. Rezervasyon yapan misafirlerimiz bu şartları kabul etmiş sayılır:
+        </p>
+        <ul style="margin-top:12px;" id="rulesList">
+            <li><strong>Evcil Hayvan:</strong> Villa hijyeni ve alerjik hassasiyetler nedeniyle evcil hayvan kabul edilmemektedir.</li>
+            <li><strong>Sigara Tüketimi:</strong> Villa kapalı alanlarında sigara, nargile ve elektronik sigara kullanımı kesinlikle yasaktır. Misafirlerimiz sigara tüketimi için geniş bahçe alanını ve verandayı diledikleri gibi kullanabilirler (tüm odalarda ve koridorda duman sensörü mevcuttur).</li>
+            <li><strong>Ses ve Gürültü Kontrolü:</strong> Villamız sakin bir aile bölgesinde yer almaktadır; tüm misafirlerimizin ve komşularımızın huzuru için günün hiçbir saati müzik, parti ve aşırı gürültü yapılmamasını rica ederiz; özellikle 23.00–08.00 saatleri arasında sessizlik beklenmektedir. Gürültü nedeniyle yapılacak şikayetler sonucunda Jandarma Genel Komutanlığı ve ilgili resmi makamlar tarafından uygulanabilecek idari para cezaları ve diğer yaptırımlar rezervasyon sahibinin sorumluluğundadır.</li>
+            <li><strong>Parti ve Etkinlik:</strong> Dışarıdan konaklama listesinde bulunmayan misafirlerin davet edilmesi, konaklaması, villada parti, etkinlik veya toplu organizasyon düzenlenmesi kesinlikle yasaktır. Villa sadece rezervasyonda belirtilen kişi sayısına göre kiralanır.</li>
+            <li><strong>Giriş / Çıkış Saatleri:</strong> Gerekli temizlik ve dezenfeksiyon işlemlerinin eksiksiz yapılabilmesi için villaya Giriş Saati (Check-in) 15:00, villadan Çıkış Saati (Check-out) 11:00 olarak uygulanmaktadır.</li>
+            <li><strong>Havuz Güvenliği:</strong> Havuz çevresinde çocukların gözetimsiz bırakılmamalıdır. Havuz çevresinde cam eşya kullanımına dikkat edilmelidir.</li>
+            <li><strong>Çıkış Teslimi:</strong> Çıkışta çöplerin dışarı bırakılması ve evin düzenli teslim edilmesi rica olunur.</li>
+        </ul>
+
+        <div class="location-box">
+            <h3 data-i18n="loc_sub_title">Ulaşım ve Çevre</h3>
+            <p style="margin-top:6px;color:var(--ink);" data-i18n="loc_sub_desc">
+                Villamız doğanın içinde huzurlu bir konumda yer almakla birlikte; zincir marketlere, restoranlara ve plaja/merkeze araçla oldukça kısa bir sürüş mesafesindedir. Hem izole kalıp hem de ihtiyaçlarınıza kolayca ulaşabileceğiniz mükemmel bir lokasyona sahiptir. Park sorunu bulunmamaktadır.
+            </p>
+            <ul style="margin-top:10px;">
+                <li data-i18n="loc_terrace_item">Villamızın teras katı özel eşyaların bulunması sebebiyle kullanılmamaktadır.</li>
+            </ul>
+        </div>
+
+        <div class="permit-highlight">
+            <div class="permit-badge" data-i18n="permit_banner_head">Villamız Kültür ve Turizm Bakanlığından resmi onaylı olup belge numaramız: 10-1874</div>
+            <p data-i18n="permit_banner_body">
+                Turizm Bakanlığının yürürlükteki düzenlemeleri gereği tüm misafirlerin kimlik ibrazı zorunludur; kimliği bildirilmeyen kişilerin konaklamasına izin verilmez.
+            </p>
+        </div>
+
+        <p style="margin-top:14px;font-weight:700;color:var(--accent);" data-i18n="rules_outro">
+            Detaylı bilgi, güncel takvim ve rezervasyon için mesaj atabilir veya doğrudan arayabilirsiniz! (0505 801 68 17)
+        </p>
+    </section>
+
+    <section class="card booking-card" id="booking">
+        <div class="booking-banner">
+            <div>
+                <h2 data-i18n="book_title">Rezervasyon Talebi &amp; Ücret Hesaplama</h2>
+                <p data-i18n="book_desc">Tarihlerinizi seçin; konaklama bedeli, %20 kapora ve iadeli depozito özeti anında hesaplansın.</p>
+            </div>
+            <span class="booking-pill" data-i18n="book_pill">3+ Gece Temizlik Ücretsiz</span>
+        </div>
+
+        <form id="bookingForm" onsubmit="submitBooking(event)">
+            <div class="form-section-title" data-i18n="sec_dates">1. Tarih ve Misafir Bilgileri</div>
+
+            <div class="calendar-box">
+                <div class="cal-top">
+                    <div class="cal-nav">
+                        <button type="button" onclick="changeMonth(-1)">‹</button>
+                        <div class="cal-month-title" id="calMonthTitle"></div>
+                        <button type="button" onclick="changeMonth(1)">›</button>
+                    </div>
+                    <div class="cal-legend">
+                        <span class="legend-item"><span class="legend-dot avail"></span><span data-i18n="leg_avail">Uygun</span></span>
+                        <span class="legend-item"><span class="legend-dot busy"></span><span data-i18n="leg_busy">Dolu</span></span>
+                        <span class="legend-item"><span class="legend-dot na"></span><span data-i18n="leg_na">Uygun Değil</span></span>
+                    </div>
+                </div>
+                <div class="cal-weekdays" id="calWeekdays"></div>
+                <div class="cal-days" id="calDays"></div>
+                <div class="cal-hint" id="calHint" data-i18n="cal_hint">
+                    Takvimden önce giriş, sonra çıkış gününe tıklayarak aralık seçebilirsiniz (Dolu ve Uygun Değil günler seçilemez).
+                </div>
+            </div>
+
+            <div class="grid-3">
+                <div>
+                    <label class="field-label"><span data-i18n="lbl_checkin">Giriş Tarihi (Check-in 15:00)</span>
+                        <input type="date" id="checkIn" required onchange="onManualDateChange()" />
+                    </label>
+                </div>
+                <div>
+                    <label class="field-label"><span data-i18n="lbl_checkout">Çıkış Tarihi (Check-out 11:00)</span>
+                        <input type="date" id="checkOut" required onchange="onManualDateChange()" />
+                    </label>
+                </div>
+                <div>
+                    <label class="field-label"><span data-i18n="lbl_guests">Misafir Sayısı (Yetişkin - 8'e kadar çıkabilir)</span>
+                        <input type="number" id="guestsCount" min="1" max="8" value="4" required onchange="recalc()" oninput="recalc()" />
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-section-title" data-i18n="sec_contact">2. İletişim Bilgileri</div>
+            <div class="grid-3">
+                <div>
+                    <label class="field-label"><span data-i18n="lbl_name">Ad Soyad</span>
+                        <input type="text" id="guestName" required placeholder="Ad Soyad" data-i18n-ph="ph_name" />
+                    </label>
+                </div>
+                <div>
+                    <label class="field-label"><span data-i18n="lbl_email">E-posta</span>
+                        <input type="email" id="guestEmail" required placeholder="ornek@mail.com" data-i18n-ph="ph_email" />
+                    </label>
+                </div>
+                <div>
+                    <label class="field-label"><span data-i18n="lbl_phone">Telefon</span>
+                        <input type="tel" id="guestPhone" required placeholder="+90 5XX XXX XX XX" />
+                    </label>
+                </div>
+            </div>
+
+            <label class="field-label"><span data-i18n="lbl_notes">Notlar</span>
+                <textarea id="guestNotes" rows="2" placeholder="Varsa notunuz..." data-i18n-ph="ph_notes"></textarea>
+            </label>
+
+            <div class="form-section-title" data-i18n="sec_summary">3. Anlık Ücret &amp; Kapora Özeti</div>
+            <div class="quote-panel" id="priceSummary"></div>
+
+            <label class="rules-consent">
+                <input type="checkbox" id="acceptRules" required style="width:auto;margin-top:4px;" />
+                <span data-i18n="consent_text">Tüm villa kurallarını, 7.500 TL standart iadeli güvence depozitosu ve %20 kapora şartını, Kültür ve Turizm Bakanlığı (10-1874) kimlik bildirimi zorunluluğunu okudum ve kabul ediyorum.</span>
+            </label>
+
+            <button type="submit" class="btn-book-submit" data-i18n="btn_submit">Rezervasyon Talebi Gönder</button>
+            <div id="bookingFeedback" style="margin-top:14px;font-weight:700;"></div>
+        </form>
+    </section>
+
+    <section class="card" id="faq">
+        <h2 data-i18n="faq_title">Sıkça Sorulan Sorular (FAQ) — Kapora, 7.500 TL Depozito &amp; Devlet/Anayasa/Mevzuat Çerçevesi</h2>
+
+        <details open>
+            <summary data-i18n="faq_q1">1. 7.500 TL standart depozito nasıl uygulanır ve hangi hallerde mahsup edilir veya iade edilir?</summary>
+            <p style="margin-top:8px;" data-i18n="faq_a1">
+                Her konaklama için 7.500 TL tutarında standart güvence depozitosu uygulanır. Giriş (15:00) sırasında teslim alınır; çıkış (11:00) sonrasında villa, havuz ve eşyalar kontrol edilir. Hasar, kırık/eksik eşya, havuz çevresi cam eşya kaynaklı sorun, aşırı düzensizlik veya kural/sessizlik ihlali nedeniyle doğan bir masraf ya da idari ceza bulunmadığında depozito eksiksiz iade edilir. Hasar, kural ihlali veya resmi ceza doğması halinde ilgili tutar 7.500 TL güvence bedelinden mahsup edilir; aşan zarar/ceza tutarı varsa misafirden ayrıca talep edilir.
+            </p>
+        </details>
+
+        <details>
+            <summary data-i18n="faq_q2">2. %20 kapora ve 1–2 gecelik 8.000 TL temizlik ücreti nasıl hesaplanır?</summary>
+            <p style="margin-top:8px;" data-i18n="faq_a2">
+                Gecelik fiyatlar Mart: 8.000 TL, Nisan: 10.000 TL, Mayıs: 10.000 TL, Haziran: 12.000 TL, Temmuz: 18.000 TL, Ağustos: 18.000 TL, Eylül: 15.000 TL ve Ekim: 12.000 TL şeklindedir. Kapora, toplam gün/konaklama bedelinin %20'si olarak alınır. 3 gece ve üzeri konaklamalarda temizlik ücreti alınmaz; 1 veya 2 gecelik konaklamalarda 8.000 TL temizlik ücreti uygulanır. 7.500 TL depozito ise konaklama gün bedelinden ayrı iadeli güvence kalemidir.
+            </p>
+        </details>
+
+        <details>
+            <summary data-i18n="faq_q3">3. Devlet kuralları, Anayasa çerçevesi, Turizm mevzuatı ve kimlik bildirimi zorunluluğu neden geçerlidir?</summary>
+            <p style="margin-top:8px;" data-i18n="faq_a3">
+                Tesisimiz T.C. Kültür ve Turizm Bakanlığı onaylı (18.03.2026 / 10-1874) turizm amaçlı kiralanan konuttur. Türkiye Cumhuriyeti Anayasası'nın mülkiyet hakkı, özel hayatın gizliliği ve ailenin korunması ile kamu düzeni, çevre sağlığı ve komşu hakkı ilkeleri doğrultusunda; 7464 sayılı Turizm Amaçlı Kiralanan Konutların Kiralanmasına İlişkin Kanun ve ilgili yönetmelikler ile 1774 sayılı Kimlik Bildirme Kanunu hükümleri uyarınca tüm konaklayan misafirlerin kimlik bilgilerinin bildirilmesi zorunludur; kimliği bildirilmeyen kişilerin konaklamasına izin verilmez.
+            </p>
+        </details>
+
+        <details>
+            <summary data-i18n="faq_q4">4. 23:00–08:00 sessizlik, gürültü ve duman sensörü kurallarının yaptırımı nedir?</summary>
+            <p style="margin-top:8px;" data-i18n="faq_a4">
+                Villamız sakin bir aile bölgesindedir; gün boyu aşırı gürültü/parti yasaktır ve 23.00–08.00 saatleri arasında sessizlik beklenmektedir. Gürültü şikayetleri sonucu Jandarma Genel Komutanlığı ve ilgili resmi makamlarca Kabahatler Kanunu ve ilgili mevzuat kapsamında uygulanabilecek idari para cezaları ve yaptırımlar rezervasyon sahibinin sorumluluğundadır. Kapalı alanlarda sigara/nargile/elektronik sigara yasaktır (duman sensörleri mevcuttur) ve yalnızca bahçe/veranda kullanılabilir.
+            </p>
+        </details>
+
+        <details>
+            <summary data-i18n="faq_q5">5. Evcil hayvan, kişi sayısı/parti yasağı ve teras katı kuralları neden vardır?</summary>
+            <p style="margin-top:8px;" data-i18n="faq_a5">
+                Hijyen ve alerjik hassasiyetler nedeniyle evcil hayvan kabul edilmemektedir; villa yalnızca rezervasyondaki kişi sayısına göre kiralanır ve dışarıdan misafir/parti/etkinlik yasaktır; teras katı ise özel eşyaların bulunması sebebiyle kullanılmamaktadır.
+            </p>
+        </details>
+
+        <details>
+            <summary data-i18n="faq_q6">6. T.C. Kültür ve Turizm Bakanlığı İzin Belgesi (10-1874) ve 7464 Sayılı Kanun kapsamı nedir?</summary>
+            <p style="margin-top:8px;" data-i18n="faq_a6">
+                Villamız, 7464 sayılı Turizm Amaçlı Kiralanan Konutların Kiralanmasına İlişkin Kanun kapsamında T.C. Kültür ve Turizm Bakanlığı tarafından 18.03.2026 tarih ve 10-1874 belge numarası (Plaka: 10-1874-1) ile resmi olarak yetkilendirilmiş müstakil turizm konutudur (3 Oda / 6 Yatak kapasiteli). Bu yasal çerçeve gereği tesisimiz düzenli denetime tabidir; 1774 sayılı Kimlik Bildirme Kanunu uyarınca tüm misafirlerin geçerli kimlik/pasaport ibrazı zorunludur ve belgede tanımlı kapasite ile konaklama kurallarına uyulması hem işletme hem de misafirler açısından yasal güvence sağlar.
+            </p>
+        </details>
+
+        <details>
+            <summary data-i18n="faq_q7">7. Kapasite sınırı nedir; 7–8 yetişkin veya çocuklar dahil 10 kişiye kadar konaklama nasıl uygulanır?</summary>
+            <p style="margin-top:8px;" data-i18n="faq_a7">
+                Villamızın standart konaklama kapasitesi 6 yetişkindir. Ancak geniş yaşam alanları ve esnek yatak düzenimiz sayesinde konaklama kapasitesi 8 yetişkine kadar çıkarılabilmekte; çocuklu ailelerde çocuklar dahil toplam 10 kişiye kadar konaklama sağlanabilmektedir. 6 yetişkinin üzerindeki her ilave yetişkin misafir için (7. kişi için +3.000 TL, 8. kişi için +3.000 TL olmak üzere) kişi başı 3.000 TL ilave konaklama ücreti uygulanır ve hesaplama ekranında otomatik olarak yansıtılır. Çocuklu ailelerin toplam kişi bilgisini rezervasyon notu kısmında belirtmesi rica olunur.
+            </p>
+        </details>
+    </section>
+</main>
+
+<section id="view-prices" class="container hidden">
+    <div class="card">
+        <div class="prices-hero">
+            <h2 data-i18n="prices_hero_title">Sezonluk Konaklama Fiyatları &amp; Koşullar</h2>
+            <p data-i18n="prices_hero_desc">3 gece ve üzeri konaklamalarda temizlik ücreti alınmaz. Tüm rezervasyonlarda müstakil havuz ve bahçe kullanımı dahildir.</p>
+        </div>
+
+        <div class="price-cards" id="priceCardsGrid">
+            <div class="price-card">
+                <span class="season-tag" data-i18n="m3_tag">İlk Bahar</span>
+                <div class="month-name" data-i18n="m3_name">Mart</div>
+                <div class="month-price">8.000 TL <small class="per-night-lbl" style="font-size:0.85rem;font-weight:600;color:var(--muted);">/ gece</small></div>
+                <div class="month-sub" data-i18n="clean_free_sub">3+ gece temizlik ücretsiz</div>
+            </div>
+            <div class="price-card">
+                <span class="season-tag" data-i18n="m4_tag">Bahar Esintisi</span>
+                <div class="month-name" data-i18n="m4_name">Nisan</div>
+                <div class="month-price">10.000 TL <small class="per-night-lbl" style="font-size:0.85rem;font-weight:600;color:var(--muted);">/ gece</small></div>
+                <div class="month-sub" data-i18n="clean_free_sub">3+ gece temizlik ücretsiz</div>
+            </div>
+            <div class="price-card">
+                <span class="season-tag" data-i18n="m5_tag">Çiçek Açan Günler</span>
+                <div class="month-name" data-i18n="m5_name">Mayıs</div>
+                <div class="month-price">10.000 TL <small class="per-night-lbl" style="font-size:0.85rem;font-weight:600;color:var(--muted);">/ gece</small></div>
+                <div class="month-sub" data-i18n="clean_free_sub">3+ gece temizlik ücretsiz</div>
+            </div>
+            <div class="price-card">
+                <span class="season-tag" data-i18n="m6_tag">Yaz Merhabası</span>
+                <div class="month-name" data-i18n="m6_name">Haziran</div>
+                <div class="month-price">12.000 TL <small class="per-night-lbl" style="font-size:0.85rem;font-weight:600;color:var(--muted);">/ gece</small></div>
+                <div class="month-sub" data-i18n="clean_free_sub">3+ gece temizlik ücretsiz</div>
+            </div>
+            <div class="price-card peak">
+                <span class="season-tag" data-i18n="m7_tag">Güneşin Zirvesi</span>
+                <div class="month-name" data-i18n="m7_name">Temmuz</div>
+                <div class="month-price">18.000 TL <small class="per-night-lbl" style="font-size:0.85rem;font-weight:600;color:var(--muted);">/ gece</small></div>
+                <div class="month-sub" data-i18n="clean_free_sub">3+ gece temizlik ücretsiz</div>
+            </div>
+            <div class="price-card peak">
+                <span class="season-tag" data-i18n="m8_tag">Ege'de Yaz Coşkusu</span>
+                <div class="month-name" data-i18n="m8_name">Ağustos</div>
+                <div class="month-price">18.000 TL <small class="per-night-lbl" style="font-size:0.85rem;font-weight:600;color:var(--muted);">/ gece</small></div>
+                <div class="month-sub" data-i18n="clean_free_sub">3+ gece temizlik ücretsiz</div>
+            </div>
+            <div class="price-card peak">
+                <span class="season-tag" data-i18n="m9_tag">Ege'de Altın Günler</span>
+                <div class="month-name" data-i18n="m9_name">Eylül</div>
+                <div class="month-price">15.000 TL <small class="per-night-lbl" style="font-size:0.85rem;font-weight:600;color:var(--muted);">/ gece</small></div>
+                <div class="month-sub" data-i18n="clean_free_sub">3+ gece temizlik ücretsiz</div>
+            </div>
+            <div class="price-card">
+                <span class="season-tag" data-i18n="m10_tag">Sonbahar Huzuru</span>
+                <div class="month-name" data-i18n="m10_name">Ekim</div>
+                <div class="month-price">12.000 TL <small class="per-night-lbl" style="font-size:0.85rem;font-weight:600;color:var(--muted);">/ gece</small></div>
+                <div class="month-sub" data-i18n="clean_free_sub">3+ gece temizlik ücretsiz</div>
+            </div>
+        </div>
+
+        <div class="terms-strip">
+            <div class="term-box gold">
+                <h3 data-i18n="term1_title">%20 Kapora</h3>
+                <p style="color:var(--muted);margin-top:4px;" data-i18n="term1_desc">Rezervasyon kesinleştirmede toplam gün bedelinin %20'si kapora olarak alınır; kalan bakiye girişte tamamlanır.</p>
+            </div>
+            <div class="term-box">
+                <h3 data-i18n="term2_title">1–2 Gece Konaklama Temizliği</h3>
+                <p style="color:var(--muted);margin-top:4px;" data-i18n="term2_desc">3 gece ve üzeri konaklamalarda temizlik ücreti yoktur; yalnızca 1 veya 2 gecelik konaklamalarda 8.000 TL temizlik ücreti alınır.</p>
+            </div>
+            <div class="term-box gold">
+                <h3 data-i18n="term3_title">7.500 TL Standart İadeli Depozito</h3>
+                <p style="color:var(--muted);margin-top:4px;" data-i18n="term3_desc">Girişte 7.500 TL güvence depozitosu alınır; çıkış kontrolünde hasar veya kural ihlali yoksa eksiksiz iade edilir.</p>
+            </div>
+        </div>
+
+        <div style="margin-top:22px;display:flex;gap:12px;flex-wrap:wrap;">
+            <button type="button" class="btn-primary" onclick="goBooking()" data-i18n="btn_go_book">Tarih Seçip Hesapla</button>
+            <button type="button" onclick="showMain()" data-i18n="btn_back_main" style="padding:12px 18px;border-radius:10px;border:1px solid var(--border);background:#fff;font-weight:600;cursor:pointer;">← Ana Sayfaya Dön</button>
+        </div>
+    </div>
+</section>
+
+<section id="view-permit" class="container hidden">
+    <div class="card">
+        <h2 data-i18n="permit_title">İzin Belgesi ve Resmî Bilgiler</h2>
+        <p style="margin-top:8px;" id="permitDetailsText">
+            <strong>Belge Türü:</strong> T.C. Kültür ve Turizm Bakanlığı — Turizm Amaçlı Kiralanan Konut İzin Belgesi<br />
+            <strong>Tarih ve Sayı:</strong> 18.03.2026 / 10-1874 (Plaka: 18.03.2026 / 10-1874-1)<br />
+            <strong>Konut Türü &amp; Kapasite:</strong> Müstakil Konut — 3 Oda / 6 Yatak<br />
+            <strong>Adres:</strong> Avcılar Mahallesi, Altınoluk, 4178 Sokak 9/1, 10870 Edremit/Balıkesir<br />
+            <strong>İrtibat Telefonu:</strong> 0505 801 68 17
+        </p>
+        <div class="grid-2" style="margin-top:18px;">
+            <div>
+                <p style="font-weight:600;margin-bottom:6px;" data-i18n="permit_doc_lbl">Turizm Amaçlı Kiralanan Konut İzin Belgesi</p>
+                <img src="/assets/permit-10-1874.jpg" alt="İzin Belgesi" style="width:100%;max-width:480px;border-radius:10px;border:1px solid var(--border);" />
+            </div>
+            <div>
+                <p style="font-weight:600;margin-bottom:6px;" data-i18n="permit_plate_lbl">Konut Dışı / Kapı Plakası</p>
+                <img src="/assets/plate-10-1874.jpg" alt="Konut Plakası" style="width:100%;max-width:480px;border-radius:10px;border:1px solid var(--border);" />
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="contact-footer" id="contact">
+    <div class="footer-inner">
+        <div>
+            <h3>Villa Magnesia</h3>
+            <p style="margin-top:8px;" data-i18n="footer_city">Altınoluk / Edremit / Balıkesir</p>
+            <p style="margin-top:4px;font-size:0.9rem;opacity:0.85;" data-i18n="footer_doc">Belge No: 18.03.2026 / 10-1874</p>
+        </div>
+        <div>
+            <h3 data-i18n="footer_contact_h">İletişim</h3>
+            <p style="margin-top:8px;"><span data-i18n="footer_phone_lbl">Telefon</span>: <a href="tel:+905058016817">0505 801 68 17</a></p>
+            <p style="margin-top:4px;"><span data-i18n="footer_email_lbl">E-posta</span>: <a href="mailto:villamagnesi@gmail.com">villamagnesi@gmail.com</a></p>
+            <p style="margin-top:4px;">Instagram: <a href="https://www.instagram.com/villamagnesi/" target="_blank" rel="noopener noreferrer">@VILLAMAGNESIA</a></p>
+        </div>
+        <div>
+            <h3 data-i18n="footer_addr_h">Adres</h3>
+            <p style="margin-top:8px;">
+                <a
+                        href="https://maps.app.goo.gl/qRsNinFrig8CehBF9"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-i18n="footer_addr_val"
+                >Avcılar Mahallesi, Altınoluk, 4178 Sokak 9/1, 10870 Edremit/Balıkesir</a>
+            </p>
+        </div>
+        <div>
+            <h3 data-i18n="footer_ig_h">Instagram QR</h3>
+            <div class="qr-box">
+                <img
+                        src="/assets/instagram-qr.jpg"
+                        alt="Instagram @VILLAMAGNESIA QR Kod"
+                        onclick="event.stopPropagation(); openLightbox(this.src)"
+                        onerror="this.style.display='none'"
+                />
+                <a href="https://www.instagram.com/villamagnesi/" target="_blank" rel="noopener noreferrer" style="color:#185a82;font-size:0.85rem;font-weight:800;">@VILLAMAGNESIA</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <img id="lightboxImg" src="" alt="Büyük Görünüm" />
+</div>
+
+<script>
+    const RATES = { 3: 8000, 4: 10000, 5: 10000, 6: 12000, 7: 18000, 8: 18000, 9: 15000, 10: 12000 };
+    const DEPOSIT = 7500;
+    const EXTRA_GUEST_UNIT_FEE = 3000;
+    let currentLang = 'tr';
+
+    const now = new Date();
+    let calYear = now.getMonth() + 1 >= 3 && now.getMonth() + 1 <= 10 ? now.getFullYear() : (now.getMonth() + 1 > 10 ? now.getFullYear() + 1 : now.getFullYear());
+    let calMonth = now.getMonth() + 1 >= 3 && now.getMonth() + 1 <= 10 ? now.getMonth() + 1 : 6;
+    let busyRanges = [];
+
+    const I18N = {
+        tr: {
+            brand_sub: 'Boutique Stay | Ege',
+            nav_features: 'Özellikler', nav_prices: 'Fiyatlar', nav_gallery: 'Galeri',
+            nav_rules: 'Kurallar', nav_book: 'Rezervasyon', nav_faq: 'FAQ',
+            nav_contact: 'İletişim', nav_permit: 'İzin Belgesi',
+            hero_title: 'Altınoluk’ta Tamamen Müstakil, İzole & Özel Havuzlu Aile Villası',
+            hero_desc: 'Hem gözlerden uzak, izole bir tatil yapmak hem de evinizin konforunu eksiksiz yaşamak istiyorsanız, tamamen müstakil bahçeli ve havuzlu villamız sizleri bekliyor. Ailenizle huzurlu, güvenli ve keyifli bir mola vermek için tasarlanan villamız, modern donanımları ve geniş yaşam alanlarıyla unutulmaz bir konaklama deneyimi sunmaktadır.',
+            features_title: 'Öne Çıkan Özellikler, İmkanlar, Kat Planı & Ulaşım',
+            feat_col1_title: 'Öne Çıkan Özellikler & Kat Düzeni',
+            feat_col2_title: 'Ulaşım, Çevre & Kullanım Bilgileri',
+            feat_col1_html: `
+                <li><strong>Tamamen Müstakil &amp; İzole Alan:</strong> Dışarıdan görünmeyen, sadece size özel korunaklı geniş bahçe ve özel yüzme havuzu.</li>
+                <li><strong>Geniş ve Konforlu Yaşam Alanı:</strong> Ferah oda mimarisi, tam donanımlı mutfak, modern banyolar ve klimalı ortak alanlar.</li>
+                <li><strong>Bahçe Keyfi:</strong> Havuz başında şezlonglar, açık hava oturma grubu, mangal/barbekü alanı ve çocukların güvenle oynayabileceği yeşil alan.</li>
+                <li><strong>Giriş Katı:</strong> Salon (klimalı), açık mutfak ve tuvalet.</li>
+                <li><strong>İkinci Kat:</strong> İki adet çift kişilik yatak odası (klimalı), diğer odada 2 adet tek kişilik yatak mevcuttur ve banyo/WC bulunmaktadır.</li>
+                <li><strong>Havuz Başı:</strong> Havuz başında duş mevcuttur.</li>
+            `,
+            feat_col2_html: `
+                <li>Villamız doğanın içinde huzurlu bir konumda yer almakla birlikte; zincir marketlere, restoranlara ve plaja/merkeze araçla oldukça kısa bir sürüş mesafesindedir.</li>
+                <li>Hem izole kalıp hem de ihtiyaçlarınıza kolayca ulaşabileceğiniz mükemmel bir lokasyona sahiptir. Park sorunu bulunmamaktadır.</li>
+                <li>Villamızın teras katı özel eşyaların bulunması sebebiyle kullanılmamaktadır.</li>
+                <li>Güncel aylık gecelik tarifeler ve konaklama koşulları için üst menüdeki <strong>Fiyatlar</strong> sekmesini inceleyebilirsiniz.</li>
+            `,
+            gallery_title: 'Villa Magnesia Fotoğraf Galerisi',
+            rules_title: 'Konaklama Kuralları ve Önemli Bilgiler',
+            rules_intro: 'Misafirlerimize en temiz ve huzurlu ortamı sunabilmek adına villamızda belirli kurallar uygulanmaktadır. Rezervasyon yapan misafirlerimiz bu şartları kabul etmiş sayılır:',
+            rules_html: `
+                <li><strong>Evcil Hayvan:</strong> Villa hijyeni ve alerjik hassasiyetler nedeniyle evcil hayvan kabul edilmemektedir.</li>
+                <li><strong>Sigara Tüketimi:</strong> Villa kapalı alanlarında sigara, nargile ve elektronik sigara kullanımı kesinlikle yasaktır. Misafirlerimiz sigara tüketimi için geniş bahçe alanını ve verandayı diledikleri gibi kullanabilirler (tüm odalarda ve koridorda duman sensörü mevcuttur).</li>
+                <li><strong>Ses ve Gürültü Kontrolü:</strong> Villamız sakin bir aile bölgesinde yer almaktadır; tüm misafirlerimizin ve komşularımızın huzuru için günün hiçbir saati müzik, parti ve aşırı gürültü yapılmamasını rica ederiz; özellikle 23.00–08.00 saatleri arasında sessizlik beklenmektedir. Gürültü nedeniyle yapılacak şikayetler sonucunda Jandarma Genel Komutanlığı ve ilgili resmi makamlar tarafından uygulanabilecek idari para cezaları ve diğer yaptırımlar rezervasyon sahibinin sorumluluğundadır.</li>
+                <li><strong>Parti ve Etkinlik:</strong> Dışarıdan konaklama listesinde bulunmayan misafirlerin davet edilmesi, konaklaması, villada parti, etkinlik veya toplu organizasyon düzenlenmesi kesinlikle yasaktır. Villa sadece rezervasyonda belirtilen kişi sayısına göre kiralanır.</li>
+                <li><strong>Giriş / Çıkış Saatleri:</strong> Gerekli temizlik ve dezenfeksiyon işlemlerinin eksiksiz yapılabilmesi için villaya Giriş Saati (Check-in) 15:00, villadan Çıkış Saati (Check-out) 11:00 olarak uygulanmaktadır.</li>
+                <li><strong>Havuz Güvenliği:</strong> Havuz çevresinde çocukların gözetimsiz bırakılmamalıdır. Havuz çevresinde cam eşya kullanımına dikkat edilmelidir.</li>
+                <li><strong>Çıkış Teslimi:</strong> Çıkışta çöplerin dışarı bırakılması ve evin düzenli teslim edilmesi rica olunur.</li>
+            `,
+            loc_sub_title: 'Ulaşım ve Çevre',
+            loc_sub_desc: 'Villamız doğanın içinde huzurlu bir konumda yer almakla birlikte; zincir marketlere, restoranlara ve plaja/merkeze araçla oldukça kısa bir sürüş mesafesindedir. Hem izole kalıp hem de ihtiyaçlarınıza kolayca ulaşabileceğiniz mükemmel bir lokasyona sahiptir. Park sorunu bulunmamaktadır.',
+            loc_terrace_item: 'Villamızın teras katı özel eşyaların bulunması sebebiyle kullanılmamaktadır.',
+            permit_banner_head: 'Villamız Kültür ve Turizm Bakanlığından resmi onaylı olup belge numaramız: 10-1874',
+            permit_banner_body: 'Turizm Bakanlığının yürürlükteki düzenlemeleri gereği tüm misafirlerin kimlik ibrazı zorunludur; kimliği bildirilmeyen kişilerin konaklamasına izin verilmez.',
+            rules_outro: 'Detaylı bilgi, güncel takvim ve rezervasyon için mesaj atabilir veya doğrudan arayabilirsiniz! (0505 801 68 17)',
+            book_title: 'Rezervasyon Talebi & Ücret Hesaplama',
+            book_desc: 'Tarihlerinizi seçin; konaklama bedeli, %20 kapora ve iadeli depozito özeti anında hesaplansın.',
+            book_pill: '3+ Gece Temizlik Ücretsiz',
+            sec_dates: '1. Tarih ve Misafir Bilgileri',
+            leg_avail: 'Uygun',
+            leg_busy: 'Dolu',
+            leg_na: 'Uygun Değil',
+            cal_day_avail: 'Uygun',
+            cal_day_busy: 'Dolu',
+            cal_day_na: 'Uygun Değil',
+            cal_weekdays: ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'],
+            cal_months: ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'],
+            cal_hint: 'Takvimden önce giriş, sonra çıkış gününe tıklayarak aralık seçebilirsiniz (Dolu ve Uygun Değil günler seçilemez).',
+            cal_hint_picked_start: 'Giriş günü seçildi: {start}. Çıkış gününe tıklayın.',
+            cal_hint_conflict: 'Seçilen aralıkta dolu veya uygun olmayan gün bulunuyor; lütfen boş bir aralık seçin.',
+            lbl_checkin: 'Giriş Tarihi (Check-in 15:00)',
+            lbl_checkout: 'Çıkış Tarihi (Check-out 11:00)',
+            lbl_guests: "Misafir Sayısı (Yetişkin - 8'e kadar çıkabilir)",
+            sec_contact: '2. İletişim Bilgileri',
+            lbl_name: 'Ad Soyad',
+            lbl_email: 'E-posta',
+            lbl_phone: 'Telefon',
+            lbl_notes: 'Notlar',
+            ph_name: 'Ad Soyad',
+            ph_email: 'ornek@mail.com',
+            ph_notes: 'Varsa notunuz...',
+            sec_summary: '3. Anlık Ücret & Kapora Özeti',
+            consent_text: 'Tüm villa kurallarını, 7.500 TL standart iadeli güvence depozitosu ve %20 kapora şartını, Kültür ve Turizm Bakanlığı (10-1874) kimlik bildirimi zorunluluğunu okudum ve kabul ediyorum.',
+            btn_submit: 'Rezervasyon Talebi Gönder',
+            faq_title: 'Sıkça Sorulan Sorular (FAQ) — Kapora, 7.500 TL Depozito & Devlet/Anayasa/Mevzuat Çerçevesi',
+            faq_q1: '1. 7.500 TL standart depozito nasıl uygulanır ve hangi hallerde mahsup edilir veya iade edilir?',
+            faq_a1: 'Her konaklama için 7.500 TL tutarında standart güvence depozitosu uygulanır. Giriş (15:00) sırasında teslim alınır; çıkış (11:00) sonrasında villa, havuz ve eşyalar kontrol edilir. Hasar, kırık/eksik eşya, havuz çevresi cam eşya kaynaklı sorun, aşırı düzensizlik veya kural/sessizlik ihlali nedeniyle doğan bir masraf ya da idari ceza bulunmadığında depozito eksiksiz iade edilir. Hasar, kural ihlali veya resmi ceza doğması halinde ilgili tutar 7.500 TL güvence bedelinden mahsup edilir; aşan zarar/ceza tutarı varsa misafirden ayrıca talep edilir.',
+            faq_q2: '2. %20 kapora ve 1–2 gecelik 8.000 TL temizlik ücreti nasıl hesaplanır?',
+            faq_a2: "Gecelik fiyatlar Mart: 8.000 TL, Nisan: 10.000 TL, Mayıs: 10.000 TL, Haziran: 12.000 TL, Temmuz: 18.000 TL, Ağustos: 18.000 TL, Eylül: 15.000 TL ve Ekim: 12.000 TL şeklindedir. Kapora, toplam gün/konaklama bedelinin %20'si olarak alınır. 3 gece ve üzeri konaklamalarda temizlik ücreti alınmaz; 1 veya 2 gecelik konaklamalarda 8.000 TL temizlik ücreti uygulanır. 7.500 TL depozito ise konaklama gün bedelinden ayrı iadeli güvence kalemidir.",
+            faq_q3: '3. Devlet kuralları, Anayasa çerçevesi, Turizm mevzuatı ve kimlik bildirimi zorunluluğu neden geçerlidir?',
+            faq_a3: 'Tesisimiz T.C. Kültür ve Turizm Bakanlığı onaylı (18.03.2026 / 10-1874) turizm amaçlı kiralanan konuttur. Türkiye Cumhuriyeti Anayasası\'nın mülkiyet hakkı, özel hayatın gizliliği ve ailenin korunması ile kamu düzeni, çevre sağlığı ve komşu hakkı ilkeleri doğrultusunda; 7464 sayılı Turizm Amaçlı Kiralanan Konutların Kiralanmasına İlişkin Kanun ve ilgili yönetmelikler ile 1774 sayılı Kimlik Bildirme Kanunu hükümleri uyarınca tüm konaklayan misafirlerin kimlik bilgilerinin bildirilmesi zorunludur; kimliği bildirilmeyen kişilerin konaklamasına izin verilmez.',
+            faq_q4: '4. 23:00–08:00 sessizlik, gürültü ve duman sensörü kurallarının yaptırımı nedir?',
+            faq_a4: 'Villamız sakin bir aile bölgesindedir; gün boyu aşırı gürültü/parti yasaktır ve 23.00–08.00 saatleri arasında sessizlik beklenmektedir. Gürültü şikayetleri sonucu Jandarma Genel Komutanlığı ve ilgili resmi makamlarca Kabahatler Kanunu ve ilgili mevzuat kapsamında uygulanabilecek idari para cezaları ve yaptırımlar rezervasyon sahibinin sorumluluğundadır. Kapalı alanlarda sigara/nargile/elektronik sigara yasaktır (duman sensörleri mevcuttur) ve yalnızca bahçe/veranda kullanılabilir.',
+            faq_q5: '5. Evcil hayvan, kişi sayısı/parti yasağı ve teras katı kuralları neden vardır?',
+            faq_a5: 'Hijyen ve alerjik hassasiyetler nedeniyle evcil hayvan kabul edilmemektedir; villa yalnızca rezervasyondaki kişi sayısına göre kiralanır ve dışarıdan misafir/parti/etkinlik yasaktır; teras katı ise özel eşyaların bulunması sebebiyle kullanılmamaktadır.',
+            faq_q6: '6. T.C. Kültür ve Turizm Bakanlığı İzin Belgesi (10-1874) ve 7464 Sayılı Kanun kapsamı nedir?',
+            faq_a6: 'Villamız, 7464 sayılı Turizm Amaçlı Kiralanan Konutların Kiralanmasına İlişkin Kanun kapsamında T.C. Kültür ve Turizm Bakanlığı tarafından 18.03.2026 tarih ve 10-1874 belge numarası (Plaka: 10-1874-1) ile resmi olarak yetkilendirilmiş müstakil turizm konutudur (3 Oda / 6 Yatak kapasiteli). Bu yasal çerçeve gereği tesisimiz düzenli denetime tabidir; 1774 sayılı Kimlik Bildirme Kanunu uyarınca tüm misafirlerin geçerli kimlik/pasaport ibrazı zorunludur ve belgede tanımlı kapasite ile konaklama kurallarına uyulması hem işletme hem de misafirler açısından yasal güvence sağlar.',
+            faq_q7: '7. Kapasite sınırı nedir; 7–8 yetişkin veya çocuklar dahil 10 kişiye kadar konaklama nasıl uygulanır?',
+            faq_a7: 'Villamızın standart konaklama kapasitesi 6 yetişkindir. Ancak geniş yaşam alanları ve esnek yatak düzenimiz sayesinde konaklama kapasitesi 8 yetişkine kadar çıkarılabilmekte; çocuklu ailelerde çocuklar dahil toplam 10 kişiye kadar konaklama sağlanabilmektedir. 6 yetişkinin üzerindeki her ilave yetişkin misafir için (7. kişi için +3.000 TL, 8. kişi için +3.000 TL olmak üzere) kişi başı 3.000 TL ilave konaklama ücreti uygulanır ve hesaplama ekranında otomatik olarak yansıtılır. Çocuklu ailelerin toplam kişi bilgisini rezervasyon notu kısmında belirtmesi rica olunur.',
+            prices_hero_title: 'Sezonluk Konaklama Fiyatları & Koşullar',
+            prices_hero_desc: '3 gece ve üzeri konaklamalarda temizlik ücreti alınmaz. Tüm rezervasyonlarda müstakil havuz ve bahçe kullanımı dahildir.',
+            m3_tag: 'İlk Bahar', m3_name: 'Mart',
+            m4_tag: 'Bahar Esintisi', m4_name: 'Nisan',
+            m5_tag: 'Çiçek Açan Günler', m5_name: 'Mayıs',
+            m6_tag: 'Yaz Merhabası', m6_name: 'Haziran',
+            m7_tag: 'Güneşin Zirvesi', m7_name: 'Temmuz',
+            m8_tag: "Ege'de Yaz Coşkusu", m8_name: 'Ağustos',
+            m9_tag: "Ege'de Altın Günler", m9_name: 'Eylül',
+            m10_tag: 'Sonbahar Huzuru', m10_name: 'Ekim',
+            per_night: '/ gece',
+            clean_free_sub: '3+ gece temizlik ücretsiz',
+            term1_title: '%20 Kapora',
+            term1_desc: "Rezervasyon kesinleştirmede toplam gün bedelinin %20'si kapora olarak alınır; kalan bakiye girişte tamamlanır.",
+            term2_title: '1–2 Gece Konaklama Temizliği',
+            term2_desc: '3 gece ve üzeri konaklamalarda temizlik ücreti yoktur; yalnızca 1 veya 2 gecelik konaklamalarda 8.000 TL temizlik ücreti alınır.',
+            term3_title: '7.500 TL Standart İadeli Depozito',
+            term3_desc: 'Girişte 7.500 TL güvence depozitosu alınır; çıkış kontrolünde hasar veya kural ihlali yoksa eksiksiz iade edilir.',
+            btn_go_book: 'Tarih Seçip Hesapla',
+            btn_back_main: '← Ana Sayfaya Dön',
+            permit_title: 'İzin Belgesi ve Resmî Bilgiler',
+            permit_details_html: `
+                <strong>Belge Türü:</strong> T.C. Kültür ve Turizm Bakanlığı — Turizm Amaçlı Kiralanan Konut İzin Belgesi<br />
+                <strong>Tarih ve Sayı:</strong> 18.03.2026 / 10-1874 (Plaka: 18.03.2026 / 10-1874-1)<br />
+                <strong>Konut Türü &amp; Kapasite:</strong> Müstakil Konut — 3 Oda / 6 Yatak<br />
+                <strong>Adres:</strong> Avcılar Mahallesi, Altınoluk, 4178 Sokak 9/1, 10870 Edremit/Balıkesir<br />
+                <strong>İrtibat Telefonu:</strong> 0505 801 68 17
+            `,
+            permit_doc_lbl: 'Turizm Amaçlı Kiralanan Konut İzin Belgesi',
+            permit_plate_lbl: 'Konut Dışı / Kapı Plakası',
+            footer_city: 'Altınoluk / Edremit / Balıkesir',
+            footer_doc: 'Belge No: 18.03.2026 / 10-1874',
+            footer_contact_h: 'İletişim',
+            footer_phone_lbl: 'Telefon',
+            footer_email_lbl: 'E-posta',
+            footer_addr_h: 'Adres',
+            footer_addr_val: 'Avcılar Mahallesi, Altınoluk, 4178 Sokak 9/1, 10870 Edremit/Balıkesir',
+            footer_ig_h: 'Instagram QR',
+            q_season_lbl: 'Sezon Aralığı', q_season_val: 'Mart – Ekim', q_season_sub: 'Tarih seçerek hesaplayın',
+            q_clean_lbl: 'Temizlik Ücreti', q_clean_val: '0 TL <small style="font-size:0.8rem;font-weight:600;">(3+ gece)</small>', q_clean_sub: '1–2 gece konaklamada 8.000 TL',
+            q_dep20_lbl: 'Ön Ödeme Kapora', q_dep20_val: '%20', q_dep20_sub: 'Toplam gün bedelinden',
+            q_sec_lbl: 'İadeli Depozito', q_sec_val: '7.500 TL', q_sec_sub: 'Çıkış kontrolünde iade edilir',
+            err_checkout_order: 'Çıkış tarihi giriş tarihinden sonra olmalıdır.',
+            err_season_range: 'Seçilen tarih ({date}) Mart–Ekim fiyat tablosu dışında.',
+            q_nights_lbl: 'Konaklama ({nights} Gece)',
+            q_clean_12: 'Temizlik (1–2 gece): +8.000 TL',
+            q_clean_0: 'Temizlik ücreti: 0 TL',
+            q_extra_guest_note: ' (7–8 yetişkin ilave ücreti dahil: +{fee} TL)',
+            q_dep20_calc_lbl: '%20 Ön Ödeme Kapora',
+            q_dep20_calc_sub: "Gün bedelinin %20'si",
+            q_rem_lbl: 'Girişte Kalan Bakiye',
+            q_rem_sub: 'Toplam: {total} TL',
+            q_sec_calc_sub: 'Çıkış kontrolünde iade',
+            fb_err_default: 'Talep gönderilemedi.',
+            fb_ok: 'Talebiniz alındı. %20 Kapora: {dep20} TL • Depozito: 7.500 TL',
+            fb_net_err: 'Sunucuya bağlanılamadı.',
+            photo_alt: 'Villa Magnesia Fotoğraf {idx}'
+        },
+        en: {
+            brand_sub: 'Boutique Stay | Aegean',
+            nav_features: 'Features', nav_prices: 'Prices', nav_gallery: 'Gallery',
+            nav_rules: 'House Rules', nav_book: 'Booking', nav_faq: 'FAQ',
+            nav_contact: 'Contact', nav_permit: 'Permit & Info',
+            hero_title: 'Detached, Secluded & Private Pool Family Villa in Altınoluk',
+            hero_desc: 'If you want a secluded getaway away from prying eyes while enjoying full home comfort, our detached family villa with a private garden and pool in Altınoluk awaits you. Designed for a peaceful, safe, and enjoyable break with your family, our villa offers an unforgettable stay with modern amenities and spacious living areas.',
+            features_title: 'Highlights, Amenities, Floor Layout & Location',
+            feat_col1_title: 'Highlights & Floor Layout',
+            feat_col2_title: 'Location, Surroundings & Usage Info',
+            feat_col1_html: `
+                <li><strong>Completely Detached &amp; Secluded Area:</strong> Not visible from outside; a private, protected spacious garden and private swimming pool exclusively for you.</li>
+                <li><strong>Spacious &amp; Comfortable Living Space:</strong> Airy room layout, fully equipped kitchen, modern bathrooms, and air-conditioned common areas.</li>
+                <li><strong>Garden Enjoyment:</strong> Poolside sun loungers, outdoor seating set, barbecue/grill area, and green lawn where children can play safely.</li>
+                <li><strong>Ground Floor:</strong> Living room (air-conditioned), open kitchen, and guest WC.</li>
+                <li><strong>Second Floor:</strong> Two double bedrooms (air-conditioned); the third bedroom has two single beds, plus a bathroom/WC.</li>
+                <li><strong>Poolside:</strong> Poolside shower available.</li>
+            `,
+            feat_col2_html: `
+                <li>While set in a peaceful natural location, our villa is just a short drive from supermarket chains, restaurants, and the beach/town center.</li>
+                <li>Offers an ideal balance between seclusion and easy access to daily needs, with no parking issues.</li>
+                <li>The roof terrace floor is not in use due to private belongings stored there.</li>
+                <li>Check the <strong>Prices</strong> tab in the top menu for monthly nightly rates and stay terms.</li>
+            `,
+            gallery_title: 'Villa Magnesia Photo Gallery',
+            rules_title: 'Accommodation Rules and Important Information',
+            rules_intro: 'To provide the cleanest and most peaceful environment for our guests, specific rules apply at our villa. Guests making a reservation are deemed to accept these terms:',
+            rules_html: `
+                <li><strong>Pets:</strong> Pets are not accepted due to villa hygiene and allergy sensitivities.</li>
+                <li><strong>Smoking:</strong> Smoking, hookah/shisha, and e-cigarettes are strictly prohibited inside the villa. Guests may smoke in the spacious garden and veranda (smoke detectors are installed in all rooms and the hallway).</li>
+                <li><strong>Sound &amp; Noise Control:</strong> Our villa is located in a quiet family neighborhood; loud music, parties, and excessive noise are prohibited at all hours, and quiet hours are expected between 23:00 and 08:00. Any administrative fines or sanctions imposed by the Gendarmerie or relevant authorities due to noise complaints are the responsibility of the booking holder.</li>
+                <li><strong>Parties &amp; Events:</strong> Inviting outside guests not listed on the reservation, hosting unregistered overnight visitors, or holding parties, events, or group gatherings is strictly prohibited. The villa is rented strictly for the number of guests stated in the booking.</li>
+                <li><strong>Check-in / Check-out Hours:</strong> To complete cleaning and disinfection thoroughly, Check-in is at 15:00 and Check-out is at 11:00.</li>
+                <li><strong>Pool Safety:</strong> Children must not be left unsupervised near the pool, and glassware should be used carefully around the pool area.</li>
+                <li><strong>Departure Handover:</strong> Guests are kindly asked to take trash outside upon departure and leave the house tidy.</li>
+            `,
+            loc_sub_title: 'Transportation and Surroundings',
+            loc_sub_desc: 'While our villa is situated in a peaceful natural setting, it is only a short drive from supermarket chains, restaurants, and the beach/town center. It offers a great location where you can remain secluded while easily reaching your daily needs. There are no parking issues.',
+            loc_terrace_item: 'The roof terrace floor of our villa is not in use due to private belongings stored there.',
+            permit_banner_head: 'Our villa is officially approved by the Ministry of Culture and Tourism — Permit Number: 10-1874',
+            permit_banner_body: 'Under applicable regulations of the Ministry of Tourism, ID presentation is mandatory for all guests; persons whose identity is not registered are not permitted to stay.',
+            rules_outro: 'For detailed information, up-to-date availability, and reservations, feel free to message or call directly! (+90 505 801 68 17)',
+            book_title: 'Booking Request & Price Calculator',
+            book_desc: 'Select your dates to calculate accommodation cost, 20% deposit, and refundable security deposit instantly.',
+            book_pill: 'Free Cleaning on 3+ Nights',
+            sec_dates: '1. Dates & Guest Details',
+            leg_avail: 'Available',
+            leg_busy: 'Booked',
+            leg_na: 'Unavailable',
+            cal_day_avail: 'Available',
+            cal_day_busy: 'Booked',
+            cal_day_na: 'Unavailable',
+            cal_weekdays: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+            cal_months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+            cal_hint: 'Click a check-in day first, then a check-out day on the calendar (Booked and Unavailable dates cannot be selected).',
+            cal_hint_picked_start: 'Check-in selected: {start}. Click a check-out date.',
+            cal_hint_conflict: 'Selected range includes booked or unavailable dates; please pick an open range.',
+            lbl_checkin: 'Check-in Date (15:00)',
+            lbl_checkout: 'Check-out Date (11:00)',
+            lbl_guests: 'Number of Guests (Adults - Up to 8)',
+            sec_contact: '2. Contact Information',
+            lbl_name: 'Full Name',
+            lbl_email: 'Email',
+            lbl_phone: 'Phone',
+            lbl_notes: 'Notes',
+            ph_name: 'Full Name',
+            ph_email: 'name@example.com',
+            ph_notes: 'Any special notes...',
+            sec_summary: '3. Instant Rate & Deposit Summary',
+            consent_text: 'I have read and accept all house rules, the 7,500 TL standard refundable security deposit and 20% deposit terms, and the mandatory Ministry of Culture and Tourism (10-1874) guest ID notification.',
+            btn_submit: 'Send Booking Request',
+            faq_title: 'Frequently Asked Questions (FAQ) — Deposit, 7,500 TL Security & Legal/Constitutional Framework',
+            faq_q1: '1. How does the 7,500 TL standard deposit work, and when is it deducted or refunded?',
+            faq_a1: 'A standard refundable security deposit of 7,500 TL applies to every stay. It is collected at check-in (15:00) and inspected after check-out (11:00). If there is no damage, broken/missing items, poolside glass issues, excessive disorder, or noise/rule violations, the deposit is refunded in full. If damage, rule violations, or official fines occur, the relevant amount is deducted from the 7,500 TL deposit, and any excess cost is claimed from the guest.',
+            faq_q2: '2. How are the 20% deposit and the 8,000 TL cleaning fee for 1–2 nights calculated?',
+            faq_a2: 'Nightly rates are March: 8,000 TL, April: 10,000 TL, May: 10,000 TL, June: 12,000 TL, July: 18,000 TL, August: 18,000 TL, September: 15,000 TL, and October: 12,000 TL. The deposit is 20% of the total stay/nightly accommodation amount. Stays of 3+ nights have no cleaning fee; stays of 1 or 2 nights incur an 8,000 TL cleaning fee. The 7,500 TL security deposit is separate from the nightly accommodation rate.',
+            faq_q3: '3. Why do state regulations, constitutional principles, tourism laws, and ID registration apply?',
+            faq_a3: 'Our property is a licensed short-term rental home approved by the Ministry of Culture and Tourism (18.03.2026 / 10-1874). In line with constitutional principles of property rights, privacy, family protection, and public order, and pursuant to Law No. 7464 on Tourism-Purpose Rentals and Law No. 1774 on Identity Notification, ID registration is mandatory for all guests; unregistered persons cannot stay.',
+            faq_q4: '4. What are the penalties for violating 23:00–08:00 quiet hours, noise limits, and smoke detectors?',
+            faq_a4: 'Our villa is in a quiet family area; loud noise/parties are prohibited throughout the day and quiet hours apply from 23:00 to 08:00. Administrative fines or sanctions issued by the Gendarmerie or authorities following noise complaints are the responsibility of the booking holder. Indoor smoking/hookah/e-cigarettes are prohibited (smoke detectors are installed) and only the garden/veranda may be used.',
+            faq_q5: '5. Why do pet, guest-count/party, and terrace floor restrictions exist?',
+            faq_a5: 'Pets are not allowed due to hygiene and allergy sensitivities; the villa is rented strictly for the booked guest count with no outside guests, parties, or events; and the roof terrace floor is closed due to private belongings.',
+            faq_q6: '6. What is the scope of the Ministry of Culture and Tourism Permit (10-1874) and Law No. 7464?',
+            faq_a6: 'Our villa is a detached tourism residence (3 Rooms / 6 Beds capacity) officially licensed by the Republic of Türkiye Ministry of Culture and Tourism under Permit No. 10-1874 dated 18.03.2026 (Plate: 10-1874-1) pursuant to Law No. 7464 on Tourism-Purpose Rentals. Under this statutory framework, our property is subject to regular official inspections; valid ID or passport presentation is mandatory for all guests under Law No. 1774 on Identity Notification, and compliance with the licensed capacity and accommodation rules ensures legal security for both guests and management.',
+            faq_q7: '7. What is the guest capacity limit, and how do stays up to 8 adults or 10 guests including children work?',
+            faq_a7: 'Our villa has a standard capacity of 6 adults. However, thanks to its spacious living areas and flexible sleeping arrangements, capacity can be extended up to 8 adults, and families with children can stay up to 10 guests in total including children. For each additional adult guest above 6 adults (+3,000 TL for the 7th adult, +3,000 TL for the 8th adult), an extra fee of 3,000 TL per adult applies and is automatically shown in the price calculator. Families traveling with children are kindly asked to note the total guest count in the booking notes.',
+            prices_hero_title: 'Seasonal Accommodation Rates & Terms',
+            prices_hero_desc: 'No cleaning fee on stays of 3+ nights. Private pool and garden access are included in all bookings.',
+            m3_tag: 'Early Spring', m3_name: 'March',
+            m4_tag: 'Spring Breeze', m4_name: 'April',
+            m5_tag: 'Blossom Days', m5_name: 'May',
+            m6_tag: 'Hello Summer', m6_name: 'June',
+            m7_tag: 'Peak Sun', m7_name: 'July',
+            m8_tag: 'Aegean Summer Joy', m8_name: 'August',
+            m9_tag: 'Golden Days in Aegean', m9_name: 'September',
+            m10_tag: 'Autumn Peace', m10_name: 'October',
+            per_night: '/ night',
+            clean_free_sub: 'Free cleaning on 3+ nights',
+            term1_title: '20% Deposit',
+            term1_desc: '20% of the total accommodation amount is collected as a deposit to confirm the booking; the remaining balance is paid at check-in.',
+            term2_title: '1–2 Night Stay Cleaning',
+            term2_desc: 'No cleaning fee applies to stays of 3 or more nights; an 8,000 TL cleaning fee applies only to 1- or 2-night stays.',
+            term3_title: '7,500 TL Standard Refundable Deposit',
+            term3_desc: 'A 7,500 TL security deposit is collected at check-in and refunded in full after check-out if there is no damage or rule violation.',
+            btn_go_book: 'Select Dates & Calculate',
+            btn_back_main: '← Back to Home',
+            permit_title: 'Operating Permit & Official Information',
+            permit_details_html: `
+                <strong>Permit Type:</strong> Republic of Türkiye Ministry of Culture and Tourism — Tourism-Purpose Rental Residence Permit<br />
+                <strong>Date &amp; No:</strong> 18.03.2026 / 10-1874 (Plate: 18.03.2026 / 10-1874-1)<br />
+                <strong>Property Type &amp; Capacity:</strong> Detached Residence — 3 Rooms / 6 Beds<br />
+                <strong>Address:</strong> Avcılar Mahallesi, Altınoluk, 4178 Sokak 9/1, 10870 Edremit/Balıkesir<br />
+                <strong>Contact Phone:</strong> +90 505 801 68 17
+            `,
+            permit_doc_lbl: 'Tourism-Purpose Rental Residence Permit',
+            permit_plate_lbl: 'Exterior / Door Plate',
+            footer_city: 'Altınoluk / Edremit / Balıkesir',
+            footer_doc: 'Permit No: 18.03.2026 / 10-1874',
+            footer_contact_h: 'Contact',
+            footer_phone_lbl: 'Phone',
+            footer_email_lbl: 'Email',
+            footer_addr_h: 'Address',
+            footer_addr_val: 'Avcılar Mahallesi, Altınoluk, 4178 Sokak 9/1, 10870 Edremit/Balıkesir',
+            footer_ig_h: 'Instagram QR',
+            q_season_lbl: 'Season Window', q_season_val: 'March – October', q_season_sub: 'Pick dates to calculate',
+            q_clean_lbl: 'Cleaning Fee', q_clean_val: '0 TL <small style="font-size:0.8rem;font-weight:600;">(3+ nights)</small>', q_clean_sub: '8,000 TL for 1–2 nights',
+            q_dep20_lbl: 'Advance Deposit', q_dep20_val: '20%', q_dep20_sub: 'Of total stay rate',
+            q_sec_lbl: 'Refundable Deposit', q_sec_val: '7,500 TL', q_sec_sub: 'Refunded after check-out',
+            err_checkout_order: 'Check-out date must be after check-in date.',
+            err_season_range: 'Selected date ({date}) is outside the March–October rate table.',
+            q_nights_lbl: 'Accommodation ({nights} Nights)',
+            q_clean_12: 'Cleaning (1–2 nights): +8,000 TL',
+            q_clean_0: 'Cleaning fee: 0 TL',
+            q_extra_guest_note: ' (7–8 adults extra fee included: +{fee} TL)',
+            q_dep20_calc_lbl: '20% Advance Deposit',
+            q_dep20_calc_sub: '20% of nightly total',
+            q_rem_lbl: 'Balance Due at Check-in',
+            q_rem_sub: 'Total: {total} TL',
+            q_sec_calc_sub: 'Refunded at check-out',
+            fb_err_default: 'Could not submit request.',
+            fb_ok: 'Request received. 20% Deposit: {dep20} TL • Security Deposit: 7,500 TL',
+            fb_net_err: 'Could not connect to the server.',
+            photo_alt: 'Villa Magnesia Photo {idx}'
+        }
+    };
+
+    function t(key) {
+        return I18N[currentLang][key] ?? I18N.tr[key] ?? key;
+    }
+
+    function formatIso(d) {
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+    }
+
+    function getDayState(isoStr) {
+        const d = new Date(isoStr + 'T00:00:00');
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+
+        const month = d.getMonth() + 1;
+        if (d < today || !RATES[month]) {
+            return 'na';
+        }
+
+        const isBusy = busyRanges.some(r => isoStr >= r.startDate && isoStr < r.endDate);
+        if (isBusy) return 'busy';
+
+        return 'avail';
+    }
+
+    function isRangeClean(startIso, endIso) {
+        const cur = new Date(startIso + 'T00:00:00');
+        const end = new Date(endIso + 'T00:00:00');
+        while (cur < end) {
+            if (getDayState(formatIso(cur)) !== 'avail') return false;
+            cur.setDate(cur.getDate() + 1);
+        }
+        return true;
+    }
+
+    function renderCalendar() {
+        const titleEl = document.getElementById('calMonthTitle');
+        const wdEl = document.getElementById('calWeekdays');
+        const daysEl = document.getElementById('calDays');
+
+        titleEl.textContent = `${t('cal_months')[calMonth - 1]} ${calYear}`;
+        wdEl.innerHTML = t('cal_weekdays').map(w => `<div>${w}</div>`).join('');
+
+        const firstDay = new Date(calYear, calMonth - 1, 1);
+        const startOffset = (firstDay.getDay() + 6) % 7;
+        const daysInMonth = new Date(calYear, calMonth, 0).getDate();
+
+        const checkInVal = document.getElementById('checkIn').value;
+        const checkOutVal = document.getElementById('checkOut').value;
+
+        let html = '';
+        for (let i = 0; i < startOffset; i++) {
+            html += '<div class="cal-day empty"></div>';
+        }
+
+        for (let day = 1; day <= daysInMonth; day++) {
+            const iso = `${calYear}-${String(calMonth).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+            const state = getDayState(iso);
+
+            let statusText = t('cal_day_avail');
+            if (state === 'busy') statusText = t('cal_day_busy');
+            else if (state === 'na') statusText = t('cal_day_na');
+
+            const isSelected =
+                (checkInVal && checkOutVal && iso >= checkInVal && iso < checkOutVal) ||
+                (checkInVal && !checkOutVal && iso === checkInVal);
+
+            const extraClass = isSelected ? ' in-range' : '';
+            const clickAttr = state === 'avail' ? `onclick="onCalendarDayClick('${iso}')"` : '';
+
+            html += `
+                <div class="cal-day ${state}${extraClass}" ${clickAttr}>
+                    <span>${day}</span>
+                    <span class="cal-status">${statusText}</span>
+                </div>
+            `;
+        }
+
+        daysEl.innerHTML = html;
+    }
+
+    function changeMonth(delta) {
+        calMonth += delta;
+        if (calMonth > 12) {
+            calMonth = 1;
+            calYear += 1;
+        } else if (calMonth < 1) {
+            calMonth = 12;
+            calYear -= 1;
+        }
+        renderCalendar();
+    }
+
+    function onCalendarDayClick(iso) {
+        const inInput = document.getElementById('checkIn');
+        const outInput = document.getElementById('checkOut');
+        const hintEl = document.getElementById('calHint');
+
+        if (!inInput.value || (inInput.value && outInput.value)) {
+            inInput.value = iso;
+            outInput.value = '';
+            hintEl.textContent = t('cal_hint_picked_start').replace('{start}', iso);
+            renderCalendar();
+            return;
+        }
+
+        if (iso <= inInput.value) {
+            inInput.value = iso;
+            outInput.value = '';
+            hintEl.textContent = t('cal_hint_picked_start').replace('{start}', iso);
+            renderCalendar();
+            return;
+        }
+
+        if (!isRangeClean(inInput.value, iso)) {
+            hintEl.textContent = t('cal_hint_conflict');
+            inInput.value = iso;
+            outInput.value = '';
+            renderCalendar();
+            return;
+        }
+
+        outInput.value = iso;
+        hintEl.textContent = t('cal_hint');
+        renderCalendar();
+        recalc();
+    }
+
+    function onManualDateChange() {
+        const inVal = document.getElementById('checkIn').value;
+        const outVal = document.getElementById('checkOut').value;
+        if (inVal) {
+            const d = new Date(inVal + 'T00:00:00');
+            calYear = d.getFullYear();
+            calMonth = d.getMonth() + 1;
+        }
+        renderCalendar();
+        if (inVal && outVal) recalc();
+    }
+
+    async function loadAvailability() {
+        try {
+            const res = await fetch('/api/availability');
+            if (res.ok) {
+                const data = await res.json();
+                if (Array.isArray(data)) busyRanges = data;
+            }
+        } catch {
+            busyRanges = [];
+        }
+        renderCalendar();
+    }
+
+    function buildDefaultSummaryHtml() {
+        return `
+            <div class="quote-grid">
+                <div class="quote-stat">
+                    <div class="quote-stat-label">${t('q_season_lbl')}</div>
+                    <div class="quote-stat-val">${t('q_season_val')}</div>
+                    <div class="quote-stat-sub">${t('q_season_sub')}</div>
+                </div>
+                <div class="quote-stat">
+                    <div class="quote-stat-label">${t('q_clean_lbl')}</div>
+                    <div class="quote-stat-val">${t('q_clean_val')}</div>
+                    <div class="quote-stat-sub">${t('q_clean_sub')}</div>
+                </div>
+                <div class="quote-stat gold">
+                    <div class="quote-stat-label">${t('q_dep20_lbl')}</div>
+                    <div class="quote-stat-val">${t('q_dep20_val')}</div>
+                    <div class="quote-stat-sub">${t('q_dep20_sub')}</div>
+                </div>
+                <div class="quote-stat gold">
+                    <div class="quote-stat-label">${t('q_sec_lbl')}</div>
+                    <div class="quote-stat-val">${t('q_sec_val')}</div>
+                    <div class="quote-stat-sub">${t('q_sec_sub')}</div>
+                </div>
+            </div>
+        `;
+    }
+
+    function applyTranslations() {
+        document.documentElement.lang = currentLang;
+        document.getElementById('langToggle').textContent = currentLang === 'tr' ? 'EN' : 'TR';
+
+        for (const [key, val] of Object.entries(I18N[currentLang])) {
+            if (key.endsWith('_html') || Array.isArray(val)) continue;
+            const el = document.querySelector(`[data-i18n="${key}"]`);
+            if (el) el.textContent = val;
+        }
+
+        document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+            el.placeholder = t(el.getAttribute('data-i18n-ph'));
+        });
+
+        document.querySelectorAll('.per-night-lbl').forEach(el => {
+            el.textContent = t('per_night');
+        });
+
+        document.getElementById('featCol1List').innerHTML = t('feat_col1_html');
+        document.getElementById('featCol2List').innerHTML = t('feat_col2_html');
+        document.getElementById('rulesList').innerHTML = t('rules_html');
+        document.getElementById('permitDetailsText').innerHTML = t('permit_details_html');
+
+        renderCalendar();
+
+        const s = document.getElementById('checkIn').value;
+        const e = document.getElementById('checkOut').value;
+        if (s && e) recalc();
+        else document.getElementById('priceSummary').innerHTML = buildDefaultSummaryHtml();
+    }
+
+    function hideAllViews() {
+        document.getElementById('view-main').classList.add('hidden');
+        document.getElementById('view-prices').classList.add('hidden');
+        document.getElementById('view-permit').classList.add('hidden');
+    }
+
+    function showMain() {
+        hideAllViews();
+        document.getElementById('view-main').classList.remove('hidden');
+    }
+
+    function showPrices() {
+        hideAllViews();
+        document.getElementById('view-prices').classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showPermit() {
+        hideAllViews();
+        document.getElementById('view-permit').classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goBooking() {
+        showMain();
+        document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function openLightbox(src) {
+        document.getElementById('lightboxImg').src = src;
+        document.getElementById('lightbox').classList.add('open');
+    }
+
+    function closeLightbox() {
+        document.getElementById('lightbox').classList.remove('open');
+    }
+
+    async function loadGallery() {
+        const grid = document.getElementById('galleryGrid');
+        try {
+            const res = await fetch('/api/gallery');
+            const images = await res.json();
+            if (!Array.isArray(images) || images.length === 0) {
+                grid.innerHTML = '';
+                return;
+            }
+            const altTemplate = t('photo_alt');
+            grid.innerHTML = images.map((src, idx) => `
+                <a class="gallery-item" href="javascript:void(0)" onclick="openLightbox('${src}')">
+                    <img src="${src}" alt="${altTemplate.replace('{idx}', idx + 1)}" loading="lazy" />
+                </a>
+            `).join('');
+        } catch {
+            grid.innerHTML = '';
+        }
+    }
+
+    function toggleLang() {
+        currentLang = currentLang === 'tr' ? 'en' : 'tr';
+        applyTranslations();
+        loadGallery();
+    }
+
+    function recalc() {
+        const s = document.getElementById('checkIn').value;
+        const e = document.getElementById('checkOut').value;
+        const box = document.getElementById('priceSummary');
+        if (!s || !e) return;
+
+        const d1 = new Date(s + 'T00:00:00');
+        const d2 = new Date(e + 'T00:00:00');
+        const nights = Math.round((d2 - d1) / 86400000);
+        if (nights <= 0) {
+            box.innerHTML = `<strong style="color:#b02a37;">${t('err_checkout_order')}</strong>`;
+            return;
+        }
+
+        let acc = 0;
+        for (let cur = new Date(d1); cur < d2; cur.setDate(cur.getDate() + 1)) {
+            const m = cur.getMonth() + 1;
+            if (!RATES[m]) {
+                const msg = t('err_season_range').replace('{date}', cur.toISOString().slice(0, 10));
+                box.innerHTML = `<strong style="color:#b02a37;">${msg}</strong>`;
+                return;
+            }
+            acc += RATES[m];
+        }
+
+        const guests = Number(document.getElementById('guestsCount').value) || 1;
+        const extraAdultCount = guests > 6 ? Math.min(guests, 8) - 6 : 0;
+        const extraGuestFee = extraAdultCount * EXTRA_GUEST_UNIT_FEE;
+
+        const baseWithGuests = acc + extraGuestFee;
+        const cleaning = (nights === 1 || nights === 2) ? 8000 : 0;
+        const totalBeforeDeposit = baseWithGuests + cleaning;
+        const deposit20 = Math.round(baseWithGuests * 0.20 * 100) / 100;
+        const remaining = totalBeforeDeposit - deposit20;
+        const locale = currentLang === 'tr' ? 'tr-TR' : 'en-US';
+
+        const extraNote = extraGuestFee > 0
+            ? t('q_extra_guest_note').replace('{fee}', extraGuestFee.toLocaleString(locale))
+            : '';
+
+        box.innerHTML = `
+            <div class="quote-grid">
+                <div class="quote-stat">
+                    <div class="quote-stat-label">${t('q_nights_lbl').replace('{nights}', nights)}</div>
+                    <div class="quote-stat-val">${baseWithGuests.toLocaleString(locale)} TL</div>
+                    <div class="quote-stat-sub">${(cleaning > 0 ? t('q_clean_12') : t('q_clean_0')) + extraNote}</div>
+                </div>
+                <div class="quote-stat gold">
+                    <div class="quote-stat-label">${t('q_dep20_calc_lbl')}</div>
+                    <div class="quote-stat-val">${deposit20.toLocaleString(locale)} TL</div>
+                    <div class="quote-stat-sub">${t('q_dep20_calc_sub')}</div>
+                </div>
+                <div class="quote-stat">
+                    <div class="quote-stat-label">${t('q_rem_lbl')}</div>
+                    <div class="quote-stat-val">${remaining.toLocaleString(locale)} TL</div>
+                    <div class="quote-stat-sub">${t('q_rem_sub').replace('{total}', totalBeforeDeposit.toLocaleString(locale))}</div>
+                </div>
+                <div class="quote-stat gold">
+                    <div class="quote-stat-label">${t('q_sec_lbl')}</div>
+                    <div class="quote-stat-val">${DEPOSIT.toLocaleString(locale)} TL</div>
+                    <div class="quote-stat-sub">${t('q_sec_calc_sub')}</div>
+                </div>
+            </div>
+        `;
+    }
+
+    async function submitBooking(ev) {
+        ev.preventDefault();
+        const payload = {
+            guestFullName: document.getElementById('guestName').value,
+            guestEmail: document.getElementById('guestEmail').value,
+            guestPhone: document.getElementById('guestPhone').value,
+            guestsCount: Number(document.getElementById('guestsCount').value),
+            checkIn: document.getElementById('checkIn').value,
+            checkOut: document.getElementById('checkOut').value,
+            rulesAccepted: document.getElementById('acceptRules').checked,
+            language: currentLang === 'en' ? 1 : 0,
+            notes: document.getElementById('guestNotes').value
+        };
+
+        const fb = document.getElementById('bookingFeedback');
+        const locale = currentLang === 'tr' ? 'tr-TR' : 'en-US';
+        try {
+            const res = await fetch('/api/bookings', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            const data = await res.json();
+            if (!res.ok) {
+                fb.style.color = '#b02a37';
+                fb.textContent = data.error || t('fb_err_default');
+                return;
+            }
+            fb.style.color = '#1b5e20';
+            fb.textContent = t('fb_ok').replace('{dep20}', Number(data.deposit20Percent).toLocaleString(locale));
+            ev.target.reset();
+            document.getElementById('priceSummary').innerHTML = buildDefaultSummaryHtml();
+            await loadAvailability();
+        } catch {
+            fb.style.color = '#b02a37';
+            fb.textContent = t('fb_net_err');
+        }
+    }
+
+    applyTranslations();
+    loadGallery();
+    loadAvailability();
+</script>
+</body>
+</html>

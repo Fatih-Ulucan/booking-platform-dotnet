@@ -1,0 +1,27 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.0" />
+        <PackageReference Include="Npgsql" Version="11.0.0" />
+        <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.0" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <Folder Include="src\VillaMagnesia.Infrastructure\Migrations\" />
+      <Folder Include="src\VillaMagnesia.Web\Controllers\" />
+      <Folder Include="src\VillaMagnesia.Web\Pages\" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <_ContentIncludedByDefault Remove="wwwroot\assets\logo-magnesia.jpg" />
+      <_ContentIncludedByDefault Remove="wwwroot\assets\permit-10-1874.jpg" />
+      <_ContentIncludedByDefault Remove="wwwroot\assets\plate-10-1874.jpg" />
+    </ItemGroup>
+
+</Project>

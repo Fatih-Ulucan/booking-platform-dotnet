@@ -1,0 +1,495 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Villa Magnesia | /admin Paneli</title>
+    <style>
+        :root {
+            --bg: #f5f3ef;
+            --surface: #ffffff;
+            --ink: #162230;
+            --muted: #586778;
+            --accent: #185a82;
+            --accent-2: #c5933b;
+            --border: #e2ddd4;
+            --avail-bg: #e7f6ec;
+            --avail-bd: #2e8b57;
+            --avail-tx: #15572c;
+            --busy-bg: #fdecea;
+            --busy-bd: #c93b2b;
+            --busy-tx: #8b1e14;
+            --na-bg: #eef1f4;
+            --na-bd: #cbd3dc;
+            --na-tx: #6c7886;
+        }
+        * { box-sizing: border-box; }
+        body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--ink); padding: 28px; margin: 0; }
+        .wrap { max-width: 1180px; margin: 0 auto; }
+        .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 20px; box-shadow: 0 6px 20px rgba(22, 34, 48, 0.04); }
+        .login-card { max-width: 420px; margin: 72px auto; }
+        .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: end; }
+        label { display: flex; flex-direction: column; font-size: 0.9rem; font-weight: 600; gap: 6px; }
+        input { padding: 9px 12px; border: 1px solid #cbc4b8; border-radius: 8px; font-family: inherit; }
+        button { padding: 9px 14px; border-radius: 8px; border: none; font-weight: 600; cursor: pointer; font-family: inherit; }
+        .btn-primary { background: #24476e; color: #fff; }
+        .btn-ok { background: #1e6f43; color: #fff; }
+        .btn-warn { background: #a67c37; color: #fff; }
+        .btn-cancel { background: #9e2a2b; color: #fff; }
+        .btn-logout { background: #eef2f7; color: #1b2432; }
+        table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 0.9rem; }
+        th, td { border-bottom: 1px solid #e6e0d6; padding: 10px 8px; text-align: left; }
+        .badge { padding: 3px 9px; border-radius: 999px; background: #eef2f7; font-size: 0.8rem; font-weight: 700; display: inline-block; }
+        .badge-ok { background: #e7f6ec; color: #15572c; }
+        .badge-pending { background: #fbf3e2; color: #7c5412; }
+        .badge-cancel { background: #fdecea; color: #8b1e14; }
+        .error-msg { color: #9e2a2b; font-size: 0.88rem; font-weight: 600; margin-top: 10px; }
+        .hidden { display: none; }
+
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 14px; }
+        .stat-box { background: #f8fafc; border: 1px solid #dce5ef; border-left: 4px solid var(--accent); border-radius: 12px; padding: 14px 16px; }
+        .stat-box.gold { background: #fffdf8; border-color: #e7d2a4; border-left-color: var(--accent-2); }
+        .stat-box.green { background: #f3fbf6; border-color: #bfe5cd; border-left-color: #1e6f43; }
+        .stat-label { font-size: 0.78rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.3px; }
+        .stat-val { font-size: 1.35rem; font-weight: 800; color: var(--ink); margin-top: 4px; }
+        .stat-sub { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+
+        .calendar-box { background: #f8fafc; border: 1.5px solid #d5e0ec; border-radius: 14px; padding: 18px; margin-top: 12px; }
+        .cal-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; }
+        .cal-nav { display: flex; align-items: center; gap: 10px; }
+        .cal-nav button { background: #ffffff; border: 1.5px solid #cbd6e2; color: var(--ink); border-radius: 9px; padding: 6px 12px; font-weight: 800; }
+        .cal-nav button:hover { border-color: var(--accent); color: var(--accent); }
+        .cal-month-title { font-size: 1.08rem; font-weight: 800; color: var(--ink); min-width: 155px; text-align: center; }
+        .cal-legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.84rem; font-weight: 700; }
+        .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+        .legend-dot { width: 13px; height: 13px; border-radius: 4px; display: inline-block; }
+        .legend-dot.avail { background: var(--avail-bg); border: 1.5px solid var(--avail-bd); }
+        .legend-dot.busy { background: var(--busy-bg); border: 1.5px solid var(--busy-bd); }
+        .legend-dot.na { background: var(--na-bg); border: 1.5px solid var(--na-bd); }
+        .cal-weekdays { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-bottom: 6px; text-align: center; font-size: 0.78rem; font-weight: 800; color: var(--muted); }
+        .cal-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+        .cal-day { min-height: 60px; border-radius: 10px; padding: 6px 5px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 0.86rem; font-weight: 700; border: 1.5px solid transparent; }
+        .cal-day.empty { background: transparent; border-color: transparent; min-height: 40px; }
+        .cal-day.avail { background: var(--avail-bg); border-color: var(--avail-bd); color: var(--avail-tx); }
+        .cal-day.busy { background: var(--busy-bg); border-color: var(--busy-bd); color: var(--busy-tx); }
+        .cal-day.na { background: var(--na-bg); border-color: var(--na-bd); color: var(--na-tx); }
+        .cal-status { font-size: 0.68rem; font-weight: 800; text-align: center; line-height: 1.15; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <div id="loginGate" class="card login-card">
+        <h1>Villa Magnesia — Admin Girişi</h1>
+        <p style="color:#5c6675;margin-top:6px;">Yönetim paneline erişmek için şifrenizi girin.</p>
+        <form onsubmit="unlockPanel(event)" style="margin-top:16px;">
+            <label>Admin Şifresi
+                <input type="password" id="adminPass" required autocomplete="current-password" />
+            </label>
+            <div class="row" style="margin-top:14px;justify-content:space-between;align-items:center;">
+                <button type="submit" class="btn-primary" id="loginBtn">Giriş Yap</button>
+                <a href="/" style="color:#24476e;font-weight:700;text-decoration:none;font-size:0.9rem;">← Ana Sayfa</a>
+            </div>
+            <div id="loginError" class="error-msg hidden"></div>
+        </form>
+    </div>
+
+    <div id="adminPanel" class="hidden">
+        <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+                <div>
+                    <h1>Villa Magnesia — Yönetim Paneli (/admin)</h1>
+                    <p style="color:#5c6675;margin:4px 0 0;">Onaylı misafir takvimini, gelir/kapora/bakiye/depozito özetini ve kapalı günleri yönetin.</p>
+                </div>
+                <div class="row">
+                    <button type="button" class="btn-primary" onclick="refreshAll()">Yenile</button>
+                    <button type="button" class="btn-logout" onclick="lockPanel()">Çıkış Yap</button>
+                    <a href="/" style="color:#24476e;font-weight:700;text-decoration:none;padding:8px 6px;">← Ana Sayfa</a>
+                </div>
+            </div>
+
+            <div class="stats-grid" id="financeStats"></div>
+        </div>
+
+        <div class="card">
+            <h2>Aylık Doluluk ve Misafir Takvimi</h2>
+            <div class="calendar-box">
+                <div class="cal-top">
+                    <div class="cal-nav">
+                        <button type="button" onclick="changeMonth(-1)">‹</button>
+                        <div class="cal-month-title" id="calMonthTitle"></div>
+                        <button type="button" onclick="changeMonth(1)">›</button>
+                    </div>
+                    <div class="cal-legend">
+                        <span class="legend-item"><span class="legend-dot avail"></span><span>Uygun</span></span>
+                        <span class="legend-item"><span class="legend-dot busy"></span><span>Dolu (Misafir / Kapalı)</span></span>
+                        <span class="legend-item"><span class="legend-dot na"></span><span>Uygun Değil</span></span>
+                    </div>
+                </div>
+                <div class="cal-weekdays" id="calWeekdays"></div>
+                <div class="cal-days" id="calDays"></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Rezervasyonlar ve Kiralanan Tarihler</h2>
+            <table>
+                <thead>
+                <tr>
+                    <th>Misafir &amp; İletişim</th>
+                    <th>Kiralanan Tarihler</th>
+                    <th>Gece / Kişi</th>
+                    <th>Konaklama / Temizlik</th>
+                    <th>%20 Kapora / Kalan</th>
+                    <th>7.500 TL Depozito</th>
+                    <th>Durum</th>
+                    <th>İşlem</th>
+                </tr>
+                </thead>
+                <tbody id="bookingsBody"></tbody>
+            </table>
+        </div>
+
+        <div class="card">
+            <h2>Tarih Bloklama (Bakım / Kendi Kullanımı / Dış Kanal)</h2>
+            <div class="row" style="margin-top:10px;">
+                <label>Başlangıç
+                    <input type="date" id="blockStart" />
+                </label>
+                <label>Bitiş
+                    <input type="date" id="blockEnd" />
+                </label>
+                <label>Açıklama
+                    <input type="text" id="blockReason" placeholder="Örn: Havuz bakımı" />
+                </label>
+                <button type="button" class="btn-warn" onclick="addBlocked()">Tarihi Kapat</button>
+            </div>
+            <table>
+                <thead>
+                <tr>
+                    <th>Başlangıç</th>
+                    <th>Bitiş</th>
+                    <th>Açıklama</th>
+                </tr>
+                </thead>
+                <tbody id="blockedBody"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+    const PASS_KEY = 'vm_admin_pass';
+    const MONTHS_TR = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+    const WEEKDAYS_TR = ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'];
+
+    let bookingsCache = [];
+    let blockedCache = [];
+    let calYear = new Date().getFullYear();
+    let calMonth = new Date().getMonth();
+
+    function getPass() {
+        return sessionStorage.getItem(PASS_KEY) || document.getElementById('adminPass').value;
+    }
+
+    function fmtTl(v) {
+        return `${Number(v || 0).toLocaleString('tr-TR')} TL`;
+    }
+
+    function parseIsoDate(iso) {
+        const [y, m, d] = iso.split('-').map(Number);
+        return new Date(y, m - 1, d);
+    }
+
+    function toIsoDate(date) {
+        const y = date.getFullYear();
+        const m = String(date.getMonth() + 1).padStart(2, '0');
+        const d = String(date.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+    }
+
+    function isConfirmedStatus(status) {
+        return status === 1 || String(status).toLowerCase() === 'confirmed';
+    }
+
+    function isCancelledStatus(status) {
+        return status === 2 || String(status).toLowerCase() === 'cancelled';
+    }
+
+    function statusLabel(status) {
+        if (isConfirmedStatus(status)) return { text: 'Onaylandı', cls: 'badge-ok' };
+        if (isCancelledStatus(status)) return { text: 'İptal', cls: 'badge-cancel' };
+        return { text: 'Beklemede', cls: 'badge-pending' };
+    }
+
+    function showError(msg) {
+        const el = document.getElementById('loginError');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+    }
+
+    function hideError() {
+        const el = document.getElementById('loginError');
+        el.textContent = '';
+        el.classList.add('hidden');
+    }
+
+    async function unlockPanel(event) {
+        event.preventDefault();
+        hideError();
+        const input = document.getElementById('adminPass');
+        const btn = document.getElementById('loginBtn');
+        const candidatePass = input.value;
+
+        btn.disabled = true;
+        try {
+            const res = await fetch('/api/admin/bookings', {
+                headers: { 'X-Admin-Password': candidatePass }
+            });
+            if (!res.ok) {
+                showError('Şifre hatalı veya yetkisiz erişim.');
+                return;
+            }
+            const bookings = await res.json();
+            sessionStorage.setItem(PASS_KEY, candidatePass);
+            input.value = '';
+            document.getElementById('loginGate').classList.add('hidden');
+            document.getElementById('adminPanel').classList.remove('hidden');
+            bookingsCache = bookings;
+            renderFinanceStats();
+            renderBookings();
+            await loadBlocked();
+            renderCalendar();
+        } catch {
+            showError('Sunucuya bağlanılamadı. Lütfen tekrar deneyin.');
+        } finally {
+            btn.disabled = false;
+        }
+    }
+
+    function lockPanel() {
+        sessionStorage.removeItem(PASS_KEY);
+        document.getElementById('adminPanel').classList.add('hidden');
+        document.getElementById('loginGate').classList.remove('hidden');
+        document.getElementById('adminPass').value = '';
+        hideError();
+    }
+
+    async function refreshAll() {
+        await Promise.all([loadBookings(), loadBlocked()]);
+        renderCalendar();
+    }
+
+    function renderFinanceStats() {
+        const active = bookingsCache.filter(b => !isCancelledStatus(b.status));
+        const confirmed = bookingsCache.filter(b => isConfirmedStatus(b.status));
+
+        const confirmedRevenue = confirmed.reduce((s, b) => s + Number(b.grandTotalBeforeDeposit || 0), 0);
+        const confirmedDeposit20 = confirmed.reduce((s, b) => s + Number(b.deposit20Percent || 0), 0);
+        const confirmedRemaining = confirmed.reduce((s, b) => s + Number(b.remainingBalance || 0), 0);
+        const confirmedSecurity = confirmed.reduce((s, b) => s + Number(b.securityDeposit || 0), 0);
+
+        const activeRevenue = active.reduce((s, b) => s + Number(b.grandTotalBeforeDeposit || 0), 0);
+        const activeDeposit20 = active.reduce((s, b) => s + Number(b.deposit20Percent || 0), 0);
+
+        document.getElementById('financeStats').innerHTML = `
+            <div class="stat-box green">
+                <div class="stat-label">Onaylı Toplam Gelir</div>
+                <div class="stat-val">${fmtTl(confirmedRevenue)}</div>
+                <div class="stat-sub">Bekleyen dahil aktif: ${fmtTl(activeRevenue)}</div>
+            </div>
+            <div class="stat-box gold">
+                <div class="stat-label">Onaylı %20 Kapora</div>
+                <div class="stat-val">${fmtTl(confirmedDeposit20)}</div>
+                <div class="stat-sub">Bekleyen dahil kapora: ${fmtTl(activeDeposit20)}</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-label">Girişte Kalan Bakiye</div>
+                <div class="stat-val">${fmtTl(confirmedRemaining)}</div>
+                <div class="stat-sub">${confirmed.length} onaylı rezervasyon</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-label">İadeli Depozito Toplamı</div>
+                <div class="stat-val">${fmtTl(confirmedSecurity)}</div>
+                <div class="stat-sub">Çıkışta hasarsızsa iade edilir</div>
+            </div>
+        `;
+    }
+
+    function changeMonth(delta) {
+        calMonth += delta;
+        if (calMonth < 0) { calMonth = 11; calYear--; }
+        if (calMonth > 11) { calMonth = 0; calYear++; }
+        renderCalendar();
+    }
+
+    function getDayInfo(iso) {
+        const dt = parseIsoDate(iso);
+        const m = dt.getMonth() + 1;
+        if (m < 3 || m > 10) {
+            return { state: 'na', label: 'Uygun Değil' };
+        }
+
+        const matchedBooking = bookingsCache.find(b =>
+            isConfirmedStatus(b.status) &&
+            iso >= b.checkIn &&
+            iso < b.checkOut
+        );
+        if (matchedBooking) {
+            return { state: 'busy', label: matchedBooking.guestFullName };
+        }
+
+        const matchedBlock = blockedCache.find(bd =>
+            iso >= bd.startDate &&
+            iso < bd.endDate
+        );
+        if (matchedBlock) {
+            return { state: 'busy', label: matchedBlock.reason || 'Kapalı' };
+        }
+
+        return { state: 'avail', label: 'Uygun' };
+    }
+
+    function renderCalendar() {
+        document.getElementById('calMonthTitle').textContent = `${MONTHS_TR[calMonth]} ${calYear}`;
+        document.getElementById('calWeekdays').innerHTML = WEEKDAYS_TR.map(d => `<div>${d}</div>`).join('');
+
+        const firstDay = new Date(calYear, calMonth, 1);
+        const startOffset = (firstDay.getDay() + 6) % 7;
+        const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+
+        const cells = [];
+        for (let i = 0; i < startOffset; i++) {
+            cells.push(`<div class="cal-day empty"></div>`);
+        }
+
+        for (let day = 1; day <= daysInMonth; day++) {
+            const iso = toIsoDate(new Date(calYear, calMonth, day));
+            const info = getDayInfo(iso);
+            cells.push(`
+                <div class="cal-day ${info.state}" title="${iso} — ${info.label}">
+                    <span>${day}</span>
+                    <span class="cal-status">${info.label}</span>
+                </div>
+            `);
+        }
+
+        document.getElementById('calDays').innerHTML = cells.join('');
+    }
+
+    function renderBookings() {
+        const tbody = document.getElementById('bookingsBody');
+        if (!bookingsCache.length) {
+            tbody.innerHTML = '<tr><td colspan="8">Henüz rezervasyon kaydı yok.</td></tr>';
+            return;
+        }
+        tbody.innerHTML = bookingsCache.map(b => {
+            const st = statusLabel(b.status);
+            return `
+            <tr>
+              <td><strong>${b.guestFullName}</strong><br/><small>${b.guestPhone} • ${b.guestEmail}</small></td>
+              <td><strong>${b.checkIn}</strong> → <strong>${b.checkOut}</strong></td>
+              <td>${b.nights} gece / ${b.guestsCount} kişi</td>
+              <td>${fmtTl(b.accommodationTotal)}<br/><small>Temizlik: ${fmtTl(b.cleaningFee)}</small></td>
+              <td>Kapora: <strong>${fmtTl(b.deposit20Percent)}</strong><br/><small>Kalan: ${fmtTl(b.remainingBalance)}</small></td>
+              <td>${fmtTl(b.securityDeposit)}</td>
+              <td><span class="badge ${st.cls}">${st.text}</span></td>
+              <td>
+                <button type="button" class="btn-ok" onclick="setStatus('${b.id}', 1)">Onayla</button>
+                <button type="button" class="btn-cancel" style="margin-left:4px;" onclick="setStatus('${b.id}', 2)">İptal</button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+    }
+
+    async function loadBookings() {
+        const res = await fetch('/api/admin/bookings', {
+            headers: { 'X-Admin-Password': getPass() }
+        });
+        if (!res.ok) {
+            lockPanel();
+            showError('Oturum süresi doldu veya şifre hatalı.');
+            return;
+        }
+        bookingsCache = await res.json();
+        renderFinanceStats();
+        renderBookings();
+    }
+
+    async function setStatus(id, status) {
+        const res = await fetch(`/api/admin/bookings/${id}/status`, {
+            method: 'PATCH',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-Admin-Password': getPass()
+            },
+            body: JSON.stringify({ status })
+        });
+        if (res.ok) {
+            await loadBookings();
+            renderCalendar();
+        }
+    }
+
+    async function loadBlocked() {
+        const tbody = document.getElementById('blockedBody');
+        const res = await fetch('/api/admin/blocked-dates', {
+            headers: { 'X-Admin-Password': getPass() }
+        });
+        if (!res.ok) return;
+        blockedCache = await res.json();
+        if (!blockedCache.length) {
+            tbody.innerHTML = '<tr><td colspan="3">Kapalı tarih bulunmuyor.</td></tr>';
+            return;
+        }
+        tbody.innerHTML = blockedCache.map(x => `
+        <tr>
+          <td>${x.startDate}</td>
+          <td>${x.endDate}</td>
+          <td>${x.reason || '-'}</td>
+        </tr>
+      `).join('');
+    }
+
+    async function addBlocked() {
+        const payload = {
+            startDate: document.getElementById('blockStart').value,
+            endDate: document.getElementById('blockEnd').value,
+            reason: document.getElementById('blockReason').value
+        };
+        const res = await fetch('/api/admin/blocked-dates', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-Admin-Password': getPass()
+            },
+            body: JSON.stringify(payload)
+        });
+        if (res.ok) {
+            document.getElementById('blockReason').value = '';
+            await loadBlocked();
+            renderCalendar();
+        }
+    }
+
+    (async function init() {
+        const saved = sessionStorage.getItem(PASS_KEY);
+        if (!saved) return;
+        const res = await fetch('/api/admin/bookings', {
+            headers: { 'X-Admin-Password': saved }
+        });
+        if (res.ok) {
+            bookingsCache = await res.json();
+            document.getElementById('loginGate').classList.add('hidden');
+            document.getElementById('adminPanel').classList.remove('hidden');
+            renderFinanceStats();
+            renderBookings();
+            await loadBlocked();
+            renderCalendar();
+        } else {
+            sessionStorage.removeItem(PASS_KEY);
+        }
+    })();
+</script>
+</body>
+</html>
