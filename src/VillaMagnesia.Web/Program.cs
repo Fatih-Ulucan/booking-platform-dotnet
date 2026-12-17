@@ -231,6 +231,30 @@ app.MapPatch("/api/admin/bookings/{id:guid}/status", async (
     return updated is null ? Results.NotFound() : Results.Ok(updated);
 });
 
+app.MapDelete("/api/admin/bookings/{id:guid}", async (
+    Guid id,
+    HttpRequest http,
+    VillaDbContext? db,
+    CancellationToken ct) =>
+{
+    if (!IsAuthorized(http, adminPassword))
+        return Results.Unauthorized();
+
+    if (db is not null)
+    {
+        var booking = await db.Bookings.FirstOrDefaultAsync(b => b.Id == id, ct);
+        if (booking is null)
+            return Results.NotFound();
+
+        db.Bookings.Remove(booking);
+        await db.SaveChangesAsync(ct);
+        return Results.NoContent();
+    }
+
+    var removed = InMemoryBookingRepository.RemoveBooking(id);
+    return removed ? Results.NoContent() : Results.NotFound();
+});
+
 app.MapGet("/api/admin/blocked-dates", async (
     HttpRequest http,
     IBookingRepository repo,
@@ -263,6 +287,30 @@ app.MapPost("/api/admin/blocked-dates", async (
     }, ct);
 
     return Results.Ok(created);
+});
+
+app.MapDelete("/api/admin/blocked-dates/{id:guid}", async (
+    Guid id,
+    HttpRequest http,
+    VillaDbContext? db,
+    CancellationToken ct) =>
+{
+    if (!IsAuthorized(http, adminPassword))
+        return Results.Unauthorized();
+
+    if (db is not null)
+    {
+        var blocked = await db.BlockedDates.FirstOrDefaultAsync(x => x.Id == id, ct);
+        if (blocked is null)
+            return Results.NotFound();
+
+        db.BlockedDates.Remove(blocked);
+        await db.SaveChangesAsync(ct);
+        return Results.NoContent();
+    }
+
+    var removed = InMemoryBookingRepository.RemoveBlockedDate(id);
+    return removed ? Results.NoContent() : Results.NotFound();
 });
 
 app.Run();
@@ -310,6 +358,18 @@ internal sealed class InMemoryBookingRepository : IBookingRepository
     private static readonly List<Booking> Bookings = [];
     private static readonly List<BlockedDate> Blocked = [];
     private static readonly List<EmailLog> Logs = [];
+
+    public static bool RemoveBooking(Guid id)
+    {
+        var item = Bookings.FirstOrDefault(b => b.Id == id);
+        return item is not null && Bookings.Remove(item);
+    }
+
+    public static bool RemoveBlockedDate(Guid id)
+    {
+        var item = Blocked.FirstOrDefault(b => b.Id == id);
+        return item is not null && Blocked.Remove(item);
+    }
 
     public Task<bool> HasDateConflictAsync(DateOnly checkIn, DateOnly checkOut, CancellationToken ct = default)
     {

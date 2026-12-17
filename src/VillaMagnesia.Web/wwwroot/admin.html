@@ -36,6 +36,7 @@
         .btn-ok { background: #1e6f43; color: #fff; }
         .btn-warn { background: #a67c37; color: #fff; }
         .btn-cancel { background: #9e2a2b; color: #fff; }
+        .btn-delete { background: #374151; color: #fff; }
         .btn-logout { background: #eef2f7; color: #1b2432; }
         table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 0.9rem; }
         th, td { border-bottom: 1px solid #e6e0d6; padding: 10px 8px; text-align: left; }
@@ -169,6 +170,7 @@
                     <th>Başlangıç</th>
                     <th>Bitiş</th>
                     <th>Açıklama</th>
+                    <th>İşlem</th>
                 </tr>
                 </thead>
                 <tbody id="blockedBody"></tbody>
@@ -396,10 +398,25 @@
               <td>
                 <button type="button" class="btn-ok" onclick="setStatus('${b.id}', 1)">Onayla</button>
                 <button type="button" class="btn-cancel" style="margin-left:4px;" onclick="setStatus('${b.id}', 2)">İptal</button>
+                <button type="button" class="btn-delete" style="margin-top:4px;display:block;" onclick="deleteBooking('${b.id}')">Sil</button>
               </td>
             </tr>
           `;
         }).join('');
+    }
+
+    async function deleteBooking(id) {
+        if (!confirm('Bu rezervasyonu kalıcı olarak silmek istediğinize emin misiniz?')) return;
+        const res = await fetch(`/api/admin/bookings/${id}`, {
+            method: 'DELETE',
+            headers: { 'X-Admin-Password': getPass() }
+        });
+        if (res.ok) {
+            await loadBookings();
+            renderCalendar();
+        } else {
+            alert('Rezervasyon silinemedi.');
+        }
     }
 
     async function loadBookings() {
@@ -439,7 +456,7 @@
         if (!res.ok) return;
         blockedCache = await res.json();
         if (!blockedCache.length) {
-            tbody.innerHTML = '<tr><td colspan="3">Kapalı tarih bulunmuyor.</td></tr>';
+            tbody.innerHTML = '<tr><td colspan="4">Kapalı tarih bulunmuyor.</td></tr>';
             return;
         }
         tbody.innerHTML = blockedCache.map(x => `
@@ -447,8 +464,23 @@
           <td>${x.startDate}</td>
           <td>${x.endDate}</td>
           <td>${x.reason || '-'}</td>
+          <td><button type="button" class="btn-delete" onclick="deleteBlocked('${x.id}')">Sil</button></td>
         </tr>
       `).join('');
+    }
+
+    async function deleteBlocked(id) {
+        if (!confirm('Bu kapalı tarihi kaldırmak istediğinize emin misiniz?')) return;
+        const res = await fetch(`/api/admin/blocked-dates/${id}`, {
+            method: 'DELETE',
+            headers: { 'X-Admin-Password': getPass() }
+        });
+        if (res.ok) {
+            await loadBlocked();
+            renderCalendar();
+        } else {
+            alert('Kapalı tarih silinemedi.');
+        }
     }
 
     async function addBlocked() {
@@ -469,6 +501,9 @@
             document.getElementById('blockReason').value = '';
             await loadBlocked();
             renderCalendar();
+        } else {
+            const err = await res.json().catch(() => ({}));
+            alert(err.error || 'Tarih kapatılamadı. Bitiş tarihi başlangıçtan sonra olmalıdır.');
         }
     }
 
