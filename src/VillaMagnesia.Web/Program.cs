@@ -82,7 +82,22 @@ if (!string.IsNullOrWhiteSpace(connectionString))
     var db = scope.ServiceProvider.GetService<VillaDbContext>();
     if (db is not null)
     {
-        await db.Database.EnsureCreatedAsync();
+        try
+        {
+            await db.Database.EnsureCreatedAsync();
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"[DB Init Warning] {ex.Message}");
+            try
+            {
+                await db.Database.MigrateAsync();
+            }
+            catch (Exception migrateEx)
+            {
+                Console.WriteLine($"[DB Migrate Warning] {migrateEx.Message}");
+            }
+        }
     }
 }
 
